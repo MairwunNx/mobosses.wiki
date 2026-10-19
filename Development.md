@@ -1,0 +1,53 @@
+This page covers the stack, the tests, how to check a change on a real server, and how AI takes part.
+
+## Stack
+
+- Kotlin and Gradle Kotlin DSL, on JDK 25
+- Paper API 26.3 and Adventure MiniMessage
+- kotlinx-serialization with kaml for the configs
+- Exposed and HikariCP over SQLite, MySQL, MariaDB, or PostgreSQL
+- MaxMind DB reader for the country database
+- Optional, `compileOnly`: PlaceholderAPI, Plan, MiniPlaceholders, GriefPrevention, WorldGuard, and CoreProtect (API 10 or newer)
+
+## Tests
+
+There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
+
+- the formulas: the curves against numbers from the 1.12.0 jar, and the 2.1 progression on its own;
+- the bundled files and the language files (`ResourcesTest`);
+- 1.x files, which must keep loading;
+- the language resolver and the codec;
+- the SQLite store with a 1.x schema.
+
+`./gradlew build` runs them all.
+
+## Check a change on a real server
+
+1. Build: `./gradlew build`.
+2. Start a real Paper with the jar and the optional plugins, run a few commands, and stop it. The script fails on any error about the plugin:
+
+   ```shell
+   python3 -I .claude/scripts/paper_smoke.py --game 26.3 --plugin build/libs/mobosses-dev.jar \
+     --modrinth placeholderapi --modrinth plan \
+     --jar https://cdn.modrinth.com/data/HQyibRsN/versions/N2WfJ0ll/MiniPlaceholders-Paper-3.2.0.jar \
+     --modrinth griefprevention --modrinth worldedit --modrinth worldguard \
+     --command "forceload add 0 0" --command "mobosses spawn zombie 30 epic 0 -60 4 world" \
+     --command "mobosses reload" --command "mobosses killall" \
+     --expect "protection: GriefPrevention, WorldGuard" --expect "Bosses removed: 1" \
+     --expect "Plan found" --expect "MiniPlaceholders found" \
+     --ignore "Plan\] Failed to enable geolocation"
+   ```
+
+   The console must give coordinates to `spawn`; a flat world’s ground is at y -60. Pass `--dir` to keep the folder and run it again: bosses spawned in the first run must come back in the second.
+3. For CoreProtect logging, build CoreProtect’s `master` with `-Dproject.branch=development` until a release supports 26.3.
+4. Natural spawns, fights, abilities, boss bars, names over mobs, and loot need a game client: a player has to stand near the mobs and hit them.
+
+## Keeping it current
+
+Every Monday the “Autopilot” workflow runs Claude in GitHub Actions: it updates the dependencies and the game version (`/update-deps` and `/update-minecraft` in `.claude/skills/`), fixes what breaks, pushes, and releases when what the plugin ships changed. It needs the `CLAUDE_CODE_OAUTH_TOKEN` secret.
+
+## AI involvement
+
+AI wrote parts of the documentation and the code: the configuration models and serializers at first, then the 2.0 rewrite with languages by IP, protection plugins, and CoreProtect, and the translations. The formulas, classes, and balance are mine. AI also writes the commit messages from the changes.
+
+Next: [Releasing](Releasing)

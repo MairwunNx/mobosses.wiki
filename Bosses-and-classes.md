@@ -1,0 +1,73 @@
+Any of 25 mob types can come out as a boss. This page follows a boss from the moment its mob spawns to the moment it leaves.
+
+## Which mobs turn into bosses
+
+`bosses.yml` lists them: zombie, skeleton, piglin, pillager, spider, enderman, wither skeleton, vindicator, stray, creeper, husk, witch, drowned, evoker, phantom, vex, zombie villager, bogged, blaze, breeze, cave spider, piglin brute, hoglin, ravager, and guardian. Each type has its own `spawn_chance` (a zombie’s is 9%), and `enabled: false` keeps a type ordinary.
+
+## How a mob becomes a boss
+
+1. A mob of a listed type spawns. Spawn reasons in `spawn.allowed_spawn_reasons` count: natural spawns, spawners, trial spawners, eggs, raids, patrols, and a few more.
+2. It waits until a player within 32 blocks could see it (`spawn.on_sight`). So bosses come where players are, not in caves nobody walks into. With `on_sight` off, the mob rolls as it spawns, with a player within `spawn.spawn_radius`.
+3. It rolls once in its life: the type’s `spawn_chance`, times the multipliers for the world, the time of day, and the weather (`world_multipliers`, `time_multipliers`, `weather_multipliers` under `spawn`). Walk off and come back, and it stays what it was. A mob with a name, an owner, or a leash never rolls.
+4. If it turns, a puff of smoke marks it. It picks a class, takes a level, and gets its health, damage, gear, and name.
+
+Three things raise the chance:
+
+- **A full moon.** On a full-moon night in a world with a sky, bosses come 1.5 times as often, and the rarest class twice as often (`full_moon`). Players get a message as the moon rises.
+- **The survival bonus.** As in Sacred, the longer a player plays without dying, the more bosses find them: +25% after an hour, +50% after three, +75% after nine, toward double. Death takes it all, and idle minutes don’t count (`survival_bonus`). `/mobosses info` shows yours.
+- **Weather and night.** Thunder ×1.3, rain ×1.1, day ×0.7. The Nether ×1.4 and the End ×1.6.
+
+Two things keep bosses from piling up, around mob farms and spawner rooms too:
+
+- After a boss spawns for a group, its players wait about a minute for the next one (`spawn.player_cooldown_seconds`), across relogs and restarts.
+- No boss spawns while three are already within 48 blocks (`spawn.max_nearby`, `spawn.nearby_radius`).
+
+## Classes
+
+A new boss picks its class by weight. Each class multiplies the boss’s stats and unlocks [abilities](Abilities) at its own levels. Rarer classes come less often.
+
+| Class | Weight | Health | Damage | Experience | Color |
+|---|---|---|---|---|---|
+| Common | 63 | ×1.0 | ×1.0 | ×1.5 | white |
+| Uncommon | 28 | ×1.3 | ×1.1 | ×2.0 | yellow |
+| Rare | 9 | ×1.6 | ×1.3 | ×3.0 | aqua |
+| Epic | 3 | ×2.2 | ×1.7 | ×4.0 | purple |
+| Legendary | 2 | ×3.0 | ×2.2 | ×6.0 | gold |
+| Mythic | 1 | ×4.0 | ×2.8 | ×8.0 | red |
+
+Classes also multiply armor (`defense`) and toughness. All of it lives in `classes.yml`. A boss of Uncommon or rarer glows in its class color while a player is within 32 blocks (`effects.glow`).
+
+## Level
+
+A boss takes the average level of the players within 24 blocks (`spawn.group_radius`), so one veteran doesn’t drag newcomers into level 90 fights. Now and then it comes a little weaker, by 5% to 30% of that level (`progression.variance`), so weaker bosses keep turning up. [Player levels](Player-levels) explains where players’ levels come from.
+
+## Stats
+
+Each stat is the mob’s own value, times the class multiplier, times a curve by level. The curves climb fast at first and level off toward a ceiling (`formula` in `config.yml`), so a level 100 boss is hard without being absurd. Class differences shrink at high levels.
+
+- **Health.** A zombie boss has more health than the Ender Dragon (200) from level 30 as a Common and from 20 as a Rare. It passes the Warden (500) from level 40 as an Epic, 20 as a Mythic, and 100 as a Common.
+- **Damage.** Hits grow toward the Warden’s at the top. Arrows, fireballs, and tridents grow too, by a share of it (`formula.ranged_damage`).
+- **Creepers.** The blast widens with the level: 3 to 8 blocks, or 6 to 11 when charged. A creeper that blows itself up gives nobody anything.
+- **Never weaker than vanilla.** A level 1 boss has at least its mob’s health, damage, and armor.
+
+`./gradlew balance` prints these curves for your own config; see [Building from source](Building-from-source).
+
+## Gear
+
+`bosses.yml` gives each type weapons and armor by level: a level 5 zombie swings a wooden sword, and a level 60 one may carry enchanted netherite. A boss takes a random piece within 7 levels of the best it qualifies for. It never swaps the gear its mob spawned with for a weaker piece of the same kind.
+
+## In the fight
+
+- **Boss bar.** Hitting a boss shows you its health bar, until you walk 64 blocks away (`boss_bar`).
+- **Names.** Each player reads the name over a boss in their own language (`name_tags.per_player`); see [Languages](Languages).
+- **Announcements.** A new Epic boss or rarer tells the players within 64 blocks (`broadcast.spawns_from`).
+- **Groups.** A boss grows by 35% for each player past the first who truly fights it, up to six (`group_health`). Someone who only stands by changes nothing.
+- **Death.** Dying to a boss burns your progress toward the next level, never the level itself (`progression.death_penalty`).
+
+## When a boss leaves
+
+A boss nobody comes within 64 blocks of for 10 minutes leaves without loot, as vanilla mobs do (`despawn`). Bosses from `/mobosses spawn` stay.
+
+Bosses keep their type, class, level, cooldowns, and who hit them how hard on the entity itself. They survive restarts and chunk unloads, and pick up their glow, bar, names, and abilities again when their chunk loads.
+
+Next: [Abilities](Abilities)
