@@ -24,8 +24,9 @@ A boss drops its mob’s experience, times the class’s multiplier, times a cur
 1. Each player who dealt enough gets one item of their own, which only they can pick up.
 2. The item comes by weight from the entries whose level range holds the boss’s level and whose class is the boss’s or below.
 3. Each class below the boss’s divides the odds: ×0.6, ×0.3, ×0.15, ×0.08, ×0.03.
-4. The amount grows a little with each level above the entry’s lowest (`loot_settings.per_level_drop_factor`).
+4. The amount grows a little with each level above the entry’s lowest (`loot_settings.per_level_drop_factor`), except in a type’s own entries.
 5. Tools and armor may come partly worn, between 10% and 90% durability; better classes lean toward the top (`loot.random_durability`).
+6. Each boss type adds its own entries to the table: emeralds and books from an evoker, arrows and crossbows from a pillager, breeze rods from a breeze (`types`).
 
 Rare, epic, legendary, and mythic items are announced to everyone (`broadcast.rare_loot`). Each player reads an item’s name and lore in their own language.
 
@@ -33,6 +34,10 @@ Two things tip loot toward rare items:
 
 - **Pity.** After 8 to 12 drops in a row with nothing rare, the next one is rare at least (`loot.pity`). Common and Uncommon bosses don’t count toward it, and pity never gives more than the boss’s class.
 - **The survival bonus.** The longer you live, the heavier rare and better items weigh (`loot.survival_luck`).
+
+### Bonus loot
+
+Mobs found only in raids, mansions, bastions, fortresses, trial chambers, and monuments may drop one more item per kill, from their type’s own entries (`bonus_loot_chance` in `bosses.yml`): an evoker or a ravager half the time, a piglin brute or a breeze about a third, a vindicator or a guardian a quarter. It’s one item per fight however many fought, for one of the players who got loot, picked by their shares, so a group doesn’t multiply it. It never moves the pity count.
 
 Spawner bosses farmed in one spot give less experience and loot after the third, and it comes back with time (`spawner_fatigue`). Natural bosses never do.
 
@@ -51,6 +56,7 @@ Spawner bosses farmed in one spot give less experience and loot after the third,
 | `weight` | Its odds against the other entries |
 | `random_durability` | Comes partly worn |
 | `enchantments` | `id: level` or a range, like `{ sharpness: "1-2" }` |
+| `types` | Boss types, like `[ EVOKER ]`, that drop it on top of the shared table; their amount doesn’t grow with the level |
 | `itemClass` | `rare`, `epic`, `legendary`, or `mythic`: announced to everyone |
 | `id` | Its name and lore come from `items.<id>` in `lang/`, in each player’s language |
 | `title`, `lore` | A fixed name and lore for everyone instead, in MiniMessage or with `&` codes, as in 1.x |
