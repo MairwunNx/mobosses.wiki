@@ -7,7 +7,7 @@ Bosses fight back with abilities: sixteen shared ones, one of each boss type’s
 3. It casts once the shared cooldown (5 seconds) and that ability’s own cooldown have passed. A random stretch keeps the timing from showing a pattern.
 4. Everyone fighting the boss sees the warning over the hotbar (`broadcast.abilities_in`).
 
-Abilities hurt players in survival and adventure, and the pets and golems that hit the boss in the last 15 seconds. The boss’s own minions, other pets, and villagers stay out of it. Aimed abilities go for the players the boss fights: the one it chases, the one whose hit set the ability off, then everyone who hit it, nearest first. A bystander who never joined the fight is never their target. Abilities change blocks only where [claims and regions](Claims-and-protection) allow it, and temporary blocks, like cobwebs, go back when they expire, when the server stops, or, after a crash, on the next start.
+Abilities hurt players in survival and adventure, and the pets and golems that hit the boss in the last 15 seconds. The boss’s own minions, other pets, and villagers stay out of it. Aimed abilities go for the players the boss fights: the one it chases, the one whose hit set the ability off, then everyone who hit it in the last 30 seconds, nearest first. A bystander who never joined the fight is never their target. Abilities change blocks only where [claims and regions](Claims-and-protection) allow it, and temporary blocks, like cobwebs, go back when they expire, when the server stops, or, after a crash, on the next start.
 
 ## Shared abilities
 
