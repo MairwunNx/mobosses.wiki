@@ -7,7 +7,7 @@ Bosses fight back with abilities: sixteen shared ones, one of each boss type’s
 3. It casts once the shared cooldown (5 seconds) and that ability’s own cooldown have passed. A random stretch keeps the timing from showing a pattern.
 4. Everyone fighting the boss sees the warning over the hotbar (`broadcast.abilities_in`).
 
-Abilities hurt players in survival and adventure, and the pets and golems that hit the boss in the last 15 seconds. The boss’s own minions, other pets, and villagers stay out of it. Abilities change blocks only where [claims and regions](Claims-and-protection) allow it, and temporary blocks, like cobwebs, go back when they expire, when the server stops, or, after a crash, on the next start.
+Abilities hurt players in survival and adventure, and the pets and golems that hit the boss in the last 15 seconds. The boss’s own minions, other pets, and villagers stay out of it. Aimed abilities go for the players the boss fights: the one it chases, the one whose hit set the ability off, then everyone who hit it, nearest first. A bystander who never joined the fight is never their target. Abilities change blocks only where [claims and regions](Claims-and-protection) allow it, and temporary blocks, like cobwebs, go back when they expire, when the server stops, or, after a crash, on the next start.
 
 ## Shared abilities
 
@@ -18,15 +18,15 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Lightning | A bolt on every player the boss fights, however far, the rest around them; a lightning rod or copper next to a player draws that player’s bolt | 5 | 28 |
 | Summoning | Calls [minions](Minions), up to 12 alive at a time | 12 | 34 |
 | Regeneration | Regeneration and resistance; clears its bad effects, burns arrows in its aura, slows players near it | 18 | 45 |
-| Fire ring | Fire on the ground around the nearest player | 10 | 35 |
-| Web ring | Cobwebs around the nearest player, and slowness inside | 14 | 38 |
+| Fire ring | Fire on the ground around the player the boss fights, however far | 10 | 35 |
+| Web ring | Cobwebs around the player the boss fights, however far, and slowness inside | 14 | 38 |
 | Teleport strike | A teleport behind you | 30 | 70 |
-| Meteor shower | Waves of burning blocks over the nearest player | 25 | 67 |
+| Meteor shower | Waves of burning blocks over the player the boss fights, however far | 25 | 67 |
 | Arrow arc | Rings of arrows out of the boss in every direction, some with bad effects | 10 | 30 |
-| Arrow rain | Waves of arrows falling on a square around the nearest player | 30 | 75 |
+| Arrow rain | Waves of arrows falling on a square around the player the boss fights, however far | 30 | 75 |
 | Shockwave | A slam that hurts and throws back the players around it | 15 | 40 |
 | Frost nova | Players around it freeze, as in powder snow; leather armor keeps it off | 25 | 55 |
-| Grapple | Yanks the farthest player it can see toward itself, off a pillar or across a ravine | 20 | 50 |
+| Grapple | Yanks the farthest player it fights and can see toward itself, off a pillar or across a ravine | 20 | 50 |
 | Obelisk | An end crystal that heals the boss until a player breaks it with a few hits | 35 | 80 |
 | Chain | Chains an archer who keeps away; straying past 8 blocks yanks them back and hurts. Three melee blows break it | 8 | 18 |
 | Doubles | The boss vanishes in smoke and comes back among copies; a copy falls to one hit | 25 | 65 |
@@ -40,11 +40,11 @@ On top of the shared ones, every boss type has a signature ability. A Mythic bos
 
 | Ability | Boss types | What it does |
 |---|---|---|
-| Potion volley | witch | Splash potions at the players near it |
+| Potion volley | witch | Splash potions at the players it fights near it |
 | Fireball barrage | blaze | Small fireballs that burn players, not blocks |
-| Aimed volley | skeleton, stray, bogged, pillager | A fan of arrows at the nearest player |
+| Aimed volley | skeleton, stray, bogged, pillager | A fan of arrows at the player it fights |
 | Pounce | spider, cave spider | A leap and a bite: slowness, or poison from a cave spider |
-| Swap | enderman | Trades places with a player, blinding them |
+| Swap | enderman | Trades places with the player it fights, blinding them |
 | Trident storm | drowned | Tridents nobody can pick up |
 | Fang line | evoker | A line of fangs along the ground |
 | Whirlwind | vindicator, piglin brute | A spin that hits and throws back players close by |
