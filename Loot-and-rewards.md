@@ -28,6 +28,8 @@ A boss drops its mob’s experience, times the class’s multiplier, times a cur
 5. Tools and armor may come partly worn, between 10% and 90% durability; better classes lean toward the top (`loot.random_durability`).
 6. Each boss type adds its own entries to the table: emeralds and books from an evoker, arrows and crossbows from a pillager, breeze rods from a breeze (`types`).
 
+No boss drops blocks you dig or craft by the stack, like cobblestone, dirt, gravel, sand, logs, or planks. Blocks in the table are worth something: iron, gold, copper, lapis, emerald, diamond, and coal blocks, anvils, hoppers, and the like.
+
 Rare, epic, legendary, and mythic items are announced to everyone (`broadcast.rare_loot`). Each player reads an item’s name and lore in their own language.
 
 Two things tip loot toward rare items:

@@ -9,6 +9,8 @@ Every key has a default, so you can delete the ones you don’t change. A value 
 
 A file you delete comes back from the jar, with the bundled values, on the next start or `/mobosses reload`.
 
+A file you never changed follows the plugin: when a new version ships a different copy, the plugin swaps yours for it on start and logs `updated to this version’s`. A file you edited stays as it is, so it keeps your values but not the new defaults; delete it to take them. Before 2.8.0 the plugin copied each file once and never again, so servers that started on an older version kept its loot, classes, and texts.
+
 ## The files
 
 | File | What it holds | More |
