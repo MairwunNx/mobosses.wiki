@@ -17,7 +17,7 @@ Mo’Bosses is a Paper plugin in Kotlin. The code lives under `src/main/kotlin/r
 | `progress/` | Players’ levels and boss statistics: `Progression` (a cache filled at login), `Store` (Exposed over SQLite, MySQL/MariaDB, or PostgreSQL) on a thread of its own, `Tables`, `DeathPenalty` |
 | `lang/` | `Message`, `Languages`, `LanguageFiles`, `LocaleResolver`, `GeoIp`, `PlayerLanguages`, `LanguageChoices`, `Texts` (rendering, boss names, classes, minions) |
 | `protect/` | `Guard` and `Guards`, the GriefPrevention and WorldGuard adapters and flags, `BlockLog` and `CoreProtectLog`, and `BlockChanges` with `TemporaryBlocks`, the only way abilities touch blocks |
-| `hooks/` | PlaceholderAPI (`Expansion`, `Placeholders`), MiniPlaceholders (`MiniPlaceholderTags`), Plan (`PlanData`), and WorldAPI (`WorldApiLink`, through WorldAPI’s bridge in Bukkit’s services, with no classes of its own) |
+| `hooks/` | PlaceholderAPI (`Expansion`, `Placeholders`), MiniPlaceholders (`MiniPlaceholderTags`), Plan (`PlanData`), and WorldAPI (`BossesExpansion`, through WorldAPI’s expansion API, `com.mairwunnx:worldapi-expansion`, and `WorldApiLink`, which the rest of the plugin calls and which loads without WorldAPI) |
 
 ## Rules that keep it working
 

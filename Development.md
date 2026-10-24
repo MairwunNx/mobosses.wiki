@@ -7,7 +7,7 @@ This page covers the stack, the tests, how to check a change on a real server, a
 - kotlinx-serialization with kaml for the configs
 - Exposed and HikariCP over SQLite, MySQL, MariaDB, or PostgreSQL
 - MaxMind DB reader for the country database
-- Optional, `compileOnly`: PlaceholderAPI, Plan, MiniPlaceholders, GriefPrevention, WorldGuard, and CoreProtect (API 10 or newer)
+- Optional, `compileOnly`: PlaceholderAPI, Plan, MiniPlaceholders, GriefPrevention, WorldGuard, CoreProtect (API 10 or newer), and WorldAPI’s expansion API (`com.mairwunnx:worldapi-expansion`)
 
 ## Tests
 

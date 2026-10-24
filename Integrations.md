@@ -35,7 +35,9 @@ Plan keeps the last values while a player is away.
 
 ## WorldAPI
 
-With [WorldAPI](https://modrinth.com/plugin/worldapi) installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data; WorldAPI reads it on request.
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data; WorldAPI reads it on request.
+
+It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/minecraft-worldapi/wiki/Expansions). With an older WorldAPI the log says `WorldAPI is too old for Mo’Bosses' data`, and the rest of Mo’Bosses works as usual.
 
 | Resource | What it returns |
 |---|---|
