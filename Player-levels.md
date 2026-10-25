@@ -6,14 +6,15 @@ Your level comes from the Mo’Bosses experience you gather. A kill is worth mor
 
 | Level | Experience in all | To the next level | Solo kills of bosses at that level to get there, about | Kills in all, about |
 |---|---|---|---|---|
-| 2 | 80 | 240 | 4 | 1 |
-| 10 | 6,483 | 1,523 | 6 | 47 |
-| 20 | 29,170 | 3,225 | 4 | 97 |
-| 50 | 277,520 | 18,931 | 6 | 222 |
-| 80 | 1,999,820 | 130,353 | 17 | 527 |
-| 100 | 6,595,686 | — | — | 1,017 |
+| 2 | 40 | 120 | 2 | 1 |
+| 10 | 3,241 | 761 | 3 | 24 |
+| 20 | 14,545 | 1,598 | 2 | 49 |
+| 50 | 127,056 | 7,957 | 2 | 106 |
+| 80 | 794,355 | 49,062 | 7 | 225 |
+| 90 | 1,430,485 | 84,378 | 9 | 301 |
+| 100 | 2,501,726 | — | — | 407 |
 
-The first levels ask for about as many kills each, and the climb steepens past level 60. About a thousand kills take you to 100, as `./gradlew balance` prints for your own config. `/mobosses info` shows how far you are on the way to the next level.
+The first levels take two or three kills each, and the climb steepens past level 65. About 400 kills take you to 100, as `./gradlew balance` prints for your own config. `/mobosses info` shows how far you are on the way to the next level.
 
 A kill counts toward your kills, achievements, and bestiary when you dealt 15% of the boss’s health and the boss wasn’t far below you. Kills don’t raise your level since 2.11.0; experience does.
 
