@@ -15,9 +15,11 @@ You need JDK 25; Gradle downloads it when it’s missing.
    ./gradlew build
    ```
 
-3. Take `build/libs/mobosses-dev.jar`. Local and CI builds are `dev`; only the “Release” workflow puts a version in, through `-PreleaseVersion` ([Releasing](Releasing)).
+3. Take `paper/build/libs/mobosses-paper-dev.jar`. Local and CI builds are `dev`; only the “Release” workflow puts a version in, through `-PreleaseVersion` ([Releasing](Releasing)).
 
 `build` runs the tests too. The jar is shaded: its libraries sit under `ru.mairwunnx.mobosses.libs`, so they never clash with other plugins.
+
+The same build makes the mods’ frames, `fabric/build/libs/mobosses-fabric-dev.jar` and `neoforge/build/libs/mobosses-neoforge-dev.jar`. They load and make no bosses yet; the `-slim` jars beside them don’t load at all.
 
 ## Print the balance
 

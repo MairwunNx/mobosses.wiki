@@ -24,12 +24,12 @@ If your server runs in [itzg/minecraft-server](https://docker-minecraft-server.r
 
 `mobosses:2.6.2` pins a version. The optional plugins go on the same list, one per line: `griefprevention`, `placeholderapi`, `plan`, or `worldguard` together with `worldedit`, which WorldGuard needs.
 
-To take Mo’Bosses from GitHub instead, use `PLUGINS: https://github.com/MairwunNx/mobosses/releases/latest/download/mobosses.jar`.
+To take Mo’Bosses from GitHub instead, use `PLUGINS: https://github.com/MairwunNx/mobosses/releases/latest/download/mobosses-paper.jar`.
 
 ## By hand
 
-1. Download the jar from [Modrinth](https://modrinth.com/plugin/mobosses), [Hangar](https://hangar.papermc.io/MairwunNx/MoBosses), or [GitHub](https://github.com/MairwunNx/mobosses/releases/latest/download/mobosses.jar).
-2. Put it in `plugins/`.
+1. Download the jar from [Modrinth](https://modrinth.com/plugin/mobosses), [Hangar](https://hangar.papermc.io/MairwunNx/MoBosses), or [GitHub](https://github.com/MairwunNx/mobosses/releases/latest/download/mobosses-paper.jar).
+2. Put it in `plugins/`. Since 2.10.0 the jar is `mobosses-paper-X.Y.Z.jar`; delete an older `mobosses-X.Y.Z.jar` there, so only one Mo’Bosses loads.
 3. Restart the server.
 
 ## What the first start does
