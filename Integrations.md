@@ -1,4 +1,4 @@
-Mo’Bosses works with a few popular plugins when they run. None is required, and each one turns on by itself: install it, restart, and the log says what Mo’Bosses found.
+Mo’Bosses works with a few popular plugins when they run; the mods’ counterparts are on [Fabric and NeoForge](Mods#integrations). None is required, and each one turns on by itself: install it, restart, and the log says what Mo’Bosses found.
 
 ## PlaceholderAPI
 

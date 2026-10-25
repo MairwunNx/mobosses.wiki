@@ -1,4 +1,4 @@
-Mo’Bosses keeps players’ builds safe from bosses. It works with GriefPrevention and WorldGuard when they run, and logs every block a boss changes to CoreProtect. With none of them, everything is allowed.
+Mo’Bosses keeps players’ builds safe from bosses. It works with GriefPrevention and WorldGuard when they run, and logs every block a boss changes to CoreProtect. On Fabric and NeoForge it keeps out of the claims of Flan, Open Parties and Claims, and the mods behind Common Protection API, with the same two rules under `protection.claims`. With none of them, everything is allowed.
 
 Each rule has its own switch under `protection` in `config.yml`, and all are on by default.
 

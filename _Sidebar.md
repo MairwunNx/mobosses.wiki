@@ -3,6 +3,7 @@
 **Players and server owners**
 
 - [Installation](Installation)
+- [Fabric and NeoForge](Mods)
 - [First steps](First-steps)
 - [Bosses and classes](Bosses-and-classes)
 - [Abilities](Abilities)

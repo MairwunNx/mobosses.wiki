@@ -1,4 +1,4 @@
-Mo’Bosses needs Paper 26.3 or a fork of it, like Purpur, on Java 25. GriefPrevention, WorldGuard, CoreProtect, PlaceholderAPI, MiniPlaceholders, WorldAPI, and Plan are optional; see [Claims and protection](Claims-and-protection) and [Integrations](Integrations).
+Mo’Bosses needs Paper 26.3 or a fork of it, like Purpur, on Java 25. For Fabric and NeoForge, and for singleplayer worlds, see [Fabric and NeoForge](Mods). GriefPrevention, WorldGuard, CoreProtect, PlaceholderAPI, MiniPlaceholders, WorldAPI, and Plan are optional; see [Claims and protection](Claims-and-protection) and [Integrations](Integrations).
 
 ## With Docker (recommended)
 

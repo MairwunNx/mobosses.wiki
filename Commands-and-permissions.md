@@ -32,6 +32,7 @@ With `mobosses.bosses`, the menu also lists the bosses in loaded chunks, nearest
 | `mobosses.reload` | operators | `reload` |
 | `mobosses.spawn` | operators | `spawn` |
 | `mobosses.killall` | operators | `killall` |
+| `mobosses.config` | owners (level 4) | On Fabric and NeoForge: change the server’s settings from the [settings screen](Mods#the-settings-screen) |
 | `mobosses.admin` | operators | All of the above |
 
 To take a player’s menu away, deny `mobosses.use` in your permissions plugin.

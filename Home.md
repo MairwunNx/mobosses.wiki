@@ -1,8 +1,9 @@
-Mo’Bosses turns ordinary mobs on Paper servers into bosses. A boss has a class from Common to Mythic, a level that follows the players near it, abilities, minions, a health bar, and loot. Every kill raises the player’s own Mo’Bosses level, so the bosses grow with them. This wiki explains how to set it up and how it plays.
+Mo’Bosses turns ordinary mobs into bosses, on Paper servers and, as a Fabric or NeoForge mod, on modded servers and in singleplayer and LAN worlds. A boss has a class from Common to Mythic, a level that follows the players near it, abilities, minions, a health bar, and loot. Every kill raises the player’s own Mo’Bosses level, so the bosses grow with them. This wiki explains how to set it up and how it plays.
 
 ## For players and server owners
 
 1. [Installation](Installation): put the plugin on your server.
+   - [Fabric and NeoForge](Mods): the mods, singleplayer, the settings screen, loot in JEI and REI, and bosses from other mods.
 2. [First steps](First-steps): meet your first boss and tune how often they come.
 3. [Bosses and classes](Bosses-and-classes): which mobs turn, how a boss gets its class, level, stats, and gear.
 4. [Abilities](Abilities): the shared ones, each boss type’s own, and the second phase.

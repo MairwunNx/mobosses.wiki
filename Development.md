@@ -44,15 +44,15 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
 
    The console must give coordinates to `spawn`; a flat world’s ground is at y -60. Pass `--dir` to keep the folder and run it again: bosses spawned in the first run must come back in the second.
 3. For CoreProtect logging, build CoreProtect’s `master` with `-Dproject.branch=development` until a release supports 26.3.
-4. Natural spawns, fights, abilities, boss bars, names over mobs, and loot need a game client: a player has to stand near the mobs and hit them. So do Allay’s tools, which run when a player asks Allay.
-5. The mods’ frames, on a dedicated server each:
+4. Natural spawns, fights, abilities, boss bars, names over mobs, and loot need a game client on Paper: a player has to stand near the mobs and hit them. So do Allay’s tools, which run when a player asks Allay.
+5. The mods. Their game tests run on a real server for each loader: a boss’s data and stats, difficulty, a save and a load, boats and portals, natural spawns, a solo kill’s payout and loot, temporary blocks, the advancements, the trigger, and every ability cast once. The client tests open a singleplayer world in a game window, check where Mo’Bosses keeps its files, the language, the owner’s rights, a spawn, the settings screen, and the loot pages in JEI and REI, and save screenshots of them:
 
    ```shell
-   python3 -I .claude/scripts/fabric_smoke.py --game 26.3 --mod fabric/build/libs/mobosses-fabric-dev.jar --modrinth fabric-api --expect "Mo’Bosses dev for Fabric loaded"
-   python3 -I .claude/scripts/neoforge_smoke.py --game 26.3 --mod neoforge/build/libs/mobosses-neoforge-dev.jar --expect "Mo’Bosses dev for NeoForge loaded"
+   ./gradlew :fabric:runGameTest :neoforge:runGameTestServer
+   caffeinate -d ./gradlew :fabric:runClientGameTest :neoforge:runClientGameTest
    ```
 
-   A singleplayer or LAN world needs a game window: `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
+   On macOS a sleeping display stalls the game window before the menu; `caffeinate -d` keeps it awake. Then a dedicated server each, as the Paper check: `.claude/scripts/fabric_smoke.py` and `neoforge_smoke.py`, with the commands in `CLAUDE.md`. To play by hand: `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
 
 ## Keeping it current
 

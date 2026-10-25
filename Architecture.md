@@ -6,8 +6,8 @@ Mo’Bosses is a Paper plugin in Kotlin, and Fabric and NeoForge mods are on the
 |---|---|
 | `core/` | What doesn’t touch a game platform: `Log`, `algebra/`, `config/` but `Ids`, `lang/` but `PlayerLanguages` and `Texts`, `progress/Store` and `Tables`, `combat/Shares`, `boss/Codec`, and every file the plugin copies (the configs, `lang/`, `bundled.sha256`). No Bukkit and no Minecraft |
 | `paper/` | The plugin: everything that calls Bukkit or Paper, and `paper-plugin.yml`. Its jar is `mobosses-paper-X.Y.Z.jar` |
-| `modcore/` | What both mods will share, the game without a loader, compiled against NeoForm. A frame for now: `Loader`, which each mod fills, and `Mod`, started and stopped for each server the game runs |
-| `fabric/`, `neoforge/` | The mods, thin adapters around `modcore`, for dedicated servers and singleplayer and LAN worlds. Frames for now: they load and make no bosses, and no store gets them yet |
+| `modcore/` | What both mods share, the game without a loader, compiled against NeoForm: one package per Paper package under `ru.mairwunnx.mobosses.modcore`, each file the twin of Paper’s, the mixins and `Hooks` where they land, `MoBosses` for one server, the messages between a player’s game and the server (`net/`), and the settings screen and loot pages (`client/`). Its game tests run on both loaders |
+| `fabric/`, `neoforge/` | The mods, thin adapters around `modcore`, for dedicated servers and singleplayer and LAN worlds: the entries, the loader’s events, permissions, and channel, the client entries, and the test mods |
 
 The packages stay the same in every module, so a class moves between `core` and `paper` without a change to its imports. A class goes to `core` once nothing in it, and nothing it uses, needs Bukkit.
 
