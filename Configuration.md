@@ -33,6 +33,7 @@ A file you never changed follows the plugin: when a new version ships a differen
 | A type never to turn | `enabled: false` under the type in `bosses.yml` |
 | Rarer or more common classes | `chance` per class in `classes.yml` |
 | Bosses tougher or softer | `formula.health` and `formula.damage` in `config.yml` |
+| Bosses the same on every difficulty | `difficulty.enabled: false` in `config.yml`; see [Bosses and classes](Bosses-and-classes#difficulty) |
 | Fewer bosses around farms | `spawn.player_cooldown_seconds`, `spawn.max_nearby` |
 | An ability off | its `is_…_enabled` or `enabled` key in `abilities.yml` |
 | Quieter chat | the switches under `broadcast` in `config.yml` |

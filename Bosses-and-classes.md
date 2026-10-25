@@ -52,6 +52,22 @@ Each stat is the mob’s own value, times the class multiplier, times a curve by
 
 `./gradlew balance` prints these curves for your own config; see [Building from source](Building-from-source).
 
+## Difficulty
+
+The game's difficulty grades each new boss: a world's own on Paper, the server's on the mods. A boss keeps what it was made with, so changing the difficulty moves only the bosses that come after.
+
+| Difficulty | Modifier |
+|---|---|
+| Peaceful | no bosses |
+| Easy | 0.7333333337 |
+| Normal | 0.8777777773 |
+| Hard | 1.0, the balance as built |
+| Hardcore | 1.2333333339 |
+
+Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × weight`. Health and damage take all of it, so a normal boss has about 88% of a hard one’s health. Armor, minions per summon, and the spawn chance take half; cooldowns divide by half of it, so a hardcore boss casts about 12% more often. The vanilla experience it drops takes all of it, and Mo’Bosses experience follows its health. Loot, rewards, and levels stay the same on every difficulty. A boss is never weaker than its vanilla mob on any of them.
+
+`difficulty` in `config.yml` holds the modifiers and the weights. `enabled: false` plays every difficulty but peaceful as hard, as before 2.11.
+
 ## Gear
 
 `bosses.yml` gives each type weapons and armor by level: a level 5 zombie swings a wooden sword, and a level 60 one may carry enchanted netherite. A boss takes a random piece within 7 levels of the best it qualifies for. It never swaps the gear its mob spawned with for a weaker piece of the same kind.
