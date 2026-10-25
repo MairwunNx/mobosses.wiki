@@ -20,7 +20,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
 - the language resolver and the codec;
 - the SQLite store with a 1.x schema.
 
-`./gradlew build` runs them all: the ones that need Bukkit’s types in `paper/src/test`, the rest in `core/src/test`.
+`./gradlew build` runs them all; they live in `core/src/test`, since none needs Bukkit.
 
 ## Check a change on a real server
 

@@ -49,7 +49,7 @@ The packages stay the same in every module, so a class moves between `core` and 
 
 - **A new ability.** An object in `ability/kinds/`, listed in `Abilities.PICKED`, with its keys in a section of its own in `AbilitySettings` and `abilities.yml` (as `obelisk`, `chain`, `doubles`, and `phase_two` do), a threshold in `AbilityThresholds` and `classes.yml`, and a message in every language.
 - **A new message.** A `Message` entry and a line in every file in `core/src/main/resources/lang/`. A new boss type, minion, class, or loot `id` needs its name in every language too.
-- **A new config key.** The same default in its model as in the bundled file. 1.x files must keep loading (`paper/src/test/resources/v1/`).
+- **A new config key.** The same default in its model as in the bundled file. 1.x files must keep loading (`core/src/test/resources/v1/`).
 
 `ResourcesTest` fails when any of these is missing.
 
