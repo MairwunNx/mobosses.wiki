@@ -79,6 +79,7 @@ Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × w
 - **Announcements.** A new Epic boss or rarer tells the players within 64 blocks (`broadcast.spawns_from`).
 - **Groups.** A boss grows by 35% for each player past the first who truly fights it, up to six (`group_health`). Someone who only stands by changes nothing.
 - **Death.** Dying to a boss burns your progress toward the next level, never the level itself (`progression.death_penalty`).
+- **No tricks.** A boss never gets into a boat or a minecart and never goes through a portal. Hit it from where it can’t reach you, from a pillar, over a wall, or while it sits in a hole or under a trapdoor, and it steps out next to you: after 8 seconds when it can’t find a way to you, after 6 when it can’t move a block. When nothing next to you fits it, as on top of a pillar, it pulls you down instead, with slow falling. It does this once in 20 seconds at most. Within 3 blocks of it you’re in its reach and nothing counts; an archer that can see you just keeps shooting; flyers and guardians never step out. `anti_cheese` in `config.yml` holds the switches and the seconds. Damage from lava, falls, or cramming already earns nobody anything, since only players’ and their pets’ damage makes a share.
 
 ## When a boss leaves
 
