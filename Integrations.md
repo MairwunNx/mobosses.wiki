@@ -61,6 +61,21 @@ Everything but `bosses` is public. Events arrive on WorldAPI’s WebSocket as `e
 
 WorldAPI’s own docs explain tokens and its `extensions.private` setting, which can close any of this.
 
+## Allay
+
+With [Allay](https://github.com/allay-ai/minecraft) 6.17.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 4 tools`. An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.
+
+Mo’Bosses gives it four tools through Allay’s [expansion API](https://github.com/allay-ai/minecraft/wiki/Expansions), and a few lines on how bosses, classes, and levels work. Every tool only reads, so Allay offers them to every player, in `/askx` too.
+
+| Tool | What the model learns | In public questions |
+|---|---|---|
+| `x_mobosses_classes` | The six classes: each one’s name, its share of new bosses in percent, its multipliers, and the boss level each ability starts at | yes |
+| `x_mobosses_bosses` | The mobs that become bosses: spawn and bonus loot chances, the minion each summons, and its signature abilities; and whether bosses spawn by themselves here | yes |
+| `x_mobosses_hunt` | The asker’s level, experience and what the next level needs, kills, place among hunters, when a boss may come near them again, their survival bonus, whether dying burns progress, and their bestiary | no |
+| `x_mobosses_nearby` | The bosses within 64 blocks of the asker, nearest first: type, class, level, health, enrage and second phase, coordinates, and distance | no |
+
+Names of bosses and classes come in the language Allay answers the player in. Allay’s `expansions.disabled` setting can switch Mo’Bosses’ tools off, as for any expansion.
+
 ## Protection and logging
 
 GriefPrevention, WorldGuard, and CoreProtect have a page of their own: [Claims and protection](Claims-and-protection).
