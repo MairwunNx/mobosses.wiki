@@ -2,10 +2,20 @@ Every player has a Mo’Bosses level, from 1 to 100. It grows with each boss the
 
 ## How your level grows
 
-Your level comes from two things you gather: Mo’Bosses experience and kills that counted (`progression.level_curve`).
+Your level comes from the Mo’Bosses experience you gather. A kill is worth more for a boss with more health, a higher level, and a rarer class (`progression.exp_gain`), and you get your share of it, by the damage you dealt. Each level asks for a set amount in all (`progression.level_curve`):
 
-1. **Experience.** A kill is worth more for a boss with more health, a higher level, and a rarer class (`progression.exp_gain`). You get your share of it, by the damage you dealt.
-2. **Kills.** A kill counts when you dealt 15% of the boss’s health and the boss wasn’t far below you.
+| Level | Experience in all | To the next level | Solo kills of bosses at that level to get there, about | Kills in all, about |
+|---|---|---|---|---|
+| 2 | 80 | 240 | 4 | 1 |
+| 10 | 6,483 | 1,523 | 6 | 47 |
+| 20 | 29,170 | 3,225 | 4 | 97 |
+| 50 | 277,520 | 18,931 | 6 | 222 |
+| 80 | 1,999,820 | 130,353 | 17 | 527 |
+| 100 | 6,595,686 | — | — | 1,017 |
+
+The first levels ask for about as many kills each, and the climb steepens past level 60. About a thousand kills take you to 100, as `./gradlew balance` prints for your own config. `/mobosses info` shows how far you are on the way to the next level.
+
+A kill counts toward your kills, achievements, and bestiary when you dealt 15% of the boss’s health and the boss wasn’t far below you. Kills don’t raise your level since 2.11.0; experience does.
 
 Bosses below your level give you less, so farming weak ones levels nobody up (`progression.relevance`). Levels compare by ratio, so a few levels apart mean little to newcomers:
 
@@ -23,7 +33,7 @@ Dying to a boss, by its blow, its shot, or its ability, burns your progress towa
 
 ## Where you see it
 
-- **`/mobosses info`** shows your level, rank, experience, kills, the time until a boss may spawn near you, and your survival bonus.
+- **`/mobosses info`** shows your level, how far you are on the way to the next one, rank, experience, kills, the time until a boss may spawn near you, and your survival bonus.
 - **`/mobosses top`** lists the best hunters.
 - **The menu.** `/mobosses` opens your card, the best hunters, the bosses by class, your bestiary, your language, and a button to start over.
 - **The bestiary**, in the menu, keeps every boss type you’ve beaten, with your kills and best level in each class. A type you never beat shows as a gray “???”. It counts from 2.4 on.
@@ -43,6 +53,10 @@ Mo’Bosses adds advancements in a tab of their own (press L). The game shows it
 | Feats | Break an obelisk; break a chain; defeat a boss while its doubles stand; defeat one in its second phase; defeat a level 50 boss alone; defeat a level 30 boss without taking a hit; defeat one under a full moon; avenge your death on a boss of its kind within 10 minutes |
 
 The game shows every player the same advancement text, so it comes in one language: `achievements.language` in `config.yml`, or `locales.default` when empty. A change of language applies after a restart. `achievements.enabled: false` turns them off.
+
+## Levels from before 2.11.0
+
+Up to 2.10, kills raised your level along with experience. When 2.11.0 first opens a database, it gives every player the experience that keeps their level and how far they were on the way to the next. The rows as they were stay in `player_progress_before_2_11`. An older Mo’Bosses on the same database afterwards reads the new experience with the old formula, and levels jump, so don’t go back without restoring that table.
 
 ## Where levels live
 
