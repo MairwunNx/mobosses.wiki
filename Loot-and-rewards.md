@@ -2,7 +2,7 @@ A beaten boss pays three ways: vanilla experience, a piece of loot for each play
 
 ## Who gets a share
 
-When the boss dies, each player’s share of its health decides their part. Their pets’ damage counts as theirs.
+When the boss dies, each player’s share of its health decides their part. Their pets’ damage counts as theirs, and so does damage nobody dealt by hand, like a fall after a knockback, lava, or poison: it goes to the players who hit the boss in the last 30 seconds, split by what each dealt. A player who fights alone gets the whole boss.
 
 | You get | When you dealt at least |
 |---|---|
