@@ -6,7 +6,7 @@ Any of 28 mob types can come out as a boss. This page follows a boss from the mo
 
 ## How a mob becomes a boss
 
-1. A mob of a listed type spawns. Spawn reasons in `spawn.allowed_spawn_reasons` count: natural spawns, spawners, trial spawners, eggs, raids, patrols, and a few more.
+1. A mob of a listed type spawns. Spawn reasons in `spawn.allowed_spawn_reasons` count: natural spawns, spawners, trial spawners, eggs, raids, patrols, and a few more. Mobs a structure places as the world generates, like a bastion’s brutes or a mansion’s illagers, count as `CHUNK_GEN` when they first enter the world.
 2. It waits until a player within 32 blocks could see it (`spawn.on_sight`). So bosses come where players are, not in caves nobody walks into. With `on_sight` off, the mob rolls as it spawns, with a player within `spawn.spawn_radius`.
 3. It rolls once in its life: the type’s `spawn_chance`, times the multipliers for the world, the time of day, and the weather (`world_multipliers`, `time_multipliers`, `weather_multipliers` under `spawn`). Walk off and come back, and it stays what it was. A mob with a name, an owner, or a leash never rolls.
 4. If it turns, a puff of smoke marks it. It picks a class, takes a level, and gets its health, damage, gear, and name.
