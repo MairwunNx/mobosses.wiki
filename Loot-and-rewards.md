@@ -21,9 +21,9 @@ A boss drops its mob’s experience, times the class’s multiplier, times a cur
 
 `loottable.yml` holds over 600 entries, 203 of them with their own names and lore.
 
-1. Each player who dealt enough gets one item of their own, which only they can pick up.
-2. The item comes by weight from the entries whose level range holds the boss’s level and whose class is the boss’s or below.
-3. Each class below the boss’s divides the odds: ×0.6, ×0.3, ×0.15, ×0.08, ×0.03.
+1. Each player who dealt enough gets items of their own, which only they can pick up: one, two from level 20, and three from level 40 (`loot.items`).
+2. For each item, the boss picks a class first: its own, or one below at ×0.6, ×0.3, ×0.15, ×0.08, ×0.03 of its own odds. A Legendary boss drops Legendary loot about half the time, however many entries the lower classes have.
+3. Within that class, the item comes by weight from the entries whose level range holds the boss’s level.
 4. The amount grows a little with each level above the entry’s lowest (`loot_settings.per_level_drop_factor`, or the entry’s own `per_level`).
 5. Tools and armor may come partly worn, between 10% and 90% durability; better classes lean toward the top (`loot.random_durability`).
 6. Each boss type adds its own entries to the table: emeralds and books from an evoker, arrows and crossbows from a pillager, breeze rods from a breeze (`types`).
