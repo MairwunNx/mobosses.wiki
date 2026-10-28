@@ -1,8 +1,8 @@
-Any of 27 mob types can come out as a boss. This page follows a boss from the moment its mob spawns to the moment it leaves.
+Any of 28 mob types can come out as a boss. This page follows a boss from the moment its mob spawns to the moment it leaves.
 
 ## Which mobs turn into bosses
 
-`bosses.yml` lists them: zombie, skeleton, piglin, pillager, spider, enderman, wither skeleton, vindicator, stray, creeper, husk, witch, drowned, evoker, phantom, vex, zombie villager, bogged, blaze, breeze, cave spider, piglin brute, hoglin, ravager, guardian, the Ender Dragon, and the Wither. Each type has its own `spawn_chance` (a zombie’s is 9%), and `enabled: false` keeps a type ordinary.
+`bosses.yml` lists them: zombie, skeleton, piglin, pillager, spider, enderman, wither skeleton, vindicator, stray, creeper, husk, witch, drowned, evoker, phantom, vex, zombie villager, bogged, blaze, breeze, cave spider, piglin brute, hoglin, ravager, guardian, zombified piglin (grown ones only, `adults_only`), the Ender Dragon, and the Wither. Each type has its own `spawn_chance` (a zombie’s is 9%), and `enabled: false` keeps a type ordinary.
 
 ## How a mob becomes a boss
 
