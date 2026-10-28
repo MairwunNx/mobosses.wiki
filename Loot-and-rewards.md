@@ -41,6 +41,10 @@ Two things tip loot toward rare items:
 
 Mobs found only in raids, mansions, bastions, fortresses, trial chambers, and monuments may drop one more item per kill, from their type’s own entries (`bonus_loot_chance` in `bosses.yml`): an evoker or a ravager half the time, a piglin brute or a breeze about a third, a vindicator or a guardian a quarter. It’s one item per fight however many fought, for one of the players who got loot, picked by their shares, so a group doesn’t multiply it. It never moves the pity count.
 
+### The game’s own drops
+
+A boss also drops what its mob always does, Looting’s extra included, and more of it: times 1 + level × 0.03 × its class’s share, 1 for Common up to 2 for Mythic (`loot.vanilla_drops`). A level 10 Common gives ×1.3, a level 50 Epic ×3.25. A fraction adds one more by its own chance, so ×1.3 of one ender pearl gives two 30% of the time. These drops lie on the ground for everyone, as always. The boss’s gear and what it carried, items that don’t stack, nether stars, the dragon egg, and heads drop as they are.
+
 Spawner bosses farmed in one spot give less experience and loot after the third, and it comes back with time (`spawner_fatigue`). Natural bosses never do.
 
 ### An entry in `loottable.yml`

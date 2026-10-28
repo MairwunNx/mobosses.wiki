@@ -1,8 +1,8 @@
-Any of 25 mob types can come out as a boss. This page follows a boss from the moment its mob spawns to the moment it leaves.
+Any of 27 mob types can come out as a boss. This page follows a boss from the moment its mob spawns to the moment it leaves.
 
 ## Which mobs turn into bosses
 
-`bosses.yml` lists them: zombie, skeleton, piglin, pillager, spider, enderman, wither skeleton, vindicator, stray, creeper, husk, witch, drowned, evoker, phantom, vex, zombie villager, bogged, blaze, breeze, cave spider, piglin brute, hoglin, ravager, and guardian. Each type has its own `spawn_chance` (a zombie’s is 9%), and `enabled: false` keeps a type ordinary.
+`bosses.yml` lists them: zombie, skeleton, piglin, pillager, spider, enderman, wither skeleton, vindicator, stray, creeper, husk, witch, drowned, evoker, phantom, vex, zombie villager, bogged, blaze, breeze, cave spider, piglin brute, hoglin, ravager, guardian, the Ender Dragon, and the Wither. Each type has its own `spawn_chance` (a zombie’s is 9%), and `enabled: false` keeps a type ordinary.
 
 ## How a mob becomes a boss
 
@@ -21,6 +21,12 @@ Two things keep bosses from piling up, around mob farms and spawner rooms too:
 
 - After a boss spawns for a group, its players wait about a minute for the next one (`spawn.player_cooldown_seconds`), across relogs and restarts.
 - No boss spawns while three are already within 48 blocks (`spawn.max_nearby`, `spawn.nearby_radius`).
+
+### The Ender Dragon and the Wither
+
+Both roll like any mob, 25% before the multipliers, and neither cooldowns nor crowds stop them: each is a fight someone set up. A built wither rolls through `BUILD_WITHER` in `spawn.allowed_spawn_reasons`. The dragon rolls whatever the list says, but never in a world’s first fight: only once it’s been beaten and someone brings it back with end crystals.
+
+As bosses they keep the game’s own health bar, in its own color, with the boss’s name, class, and level on it, in `locales.default`. They never despawn and never step out to reach you. Abilities that would move them, pull you up to them, copy them, or build around them stay off: teleport strike, grapple, chain, doubles, obelisk, fire ring, and web ring. The dragon’s blows and breath grow with its level as its fireballs do, and it drops its loot at each player’s feet, since it dies over the exit portal. Their experience stays near the game’s own up to about level 30 and tops out like a level 100 Mythic’s.
 
 ## Classes
 
@@ -83,7 +89,7 @@ Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × w
 
 ## When a boss leaves
 
-A boss nobody comes within 64 blocks of for 10 minutes leaves without loot, as vanilla mobs do (`despawn`). Bosses from `/mobosses spawn` stay.
+A boss nobody comes within 64 blocks of for 10 minutes leaves without loot, as vanilla mobs do (`despawn`). Bosses from `/mobosses spawn`, the Ender Dragon, and the Wither stay.
 
 Bosses keep their type, class, level, cooldowns, and who hit them how hard on the entity itself. They survive restarts and chunk unloads, and pick up their glow, bar, names, and abilities again when their chunk loads.
 

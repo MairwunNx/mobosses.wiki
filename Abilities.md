@@ -18,7 +18,7 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Lightning | A bolt on every player the boss fights, however far, the rest around them; a lightning rod or copper next to a player draws that player’s bolt | 5 | 28 |
 | Summoning | Calls [minions](Minions), up to 12 alive at a time | 12 | 34 |
 | Regeneration | Regeneration and resistance; clears its bad effects, burns arrows in its aura, slows players near it | 18 | 45 |
-| Fire ring | Fire on the ground around the player the boss fights, however far | 10 | 35 |
+| Fire ring | Fire on the ground around the player the boss fights, however far; where grass, leaves, or a claim leave less than a third of a ring, the boss casts something else | 10 | 35 |
 | Web ring | Cobwebs around the player the boss fights, however far, and slowness inside | 14 | 38 |
 | Teleport strike | A teleport behind you | 30 | 70 |
 | Meteor shower | Waves of burning blocks over the player the boss fights, however far | 25 | 67 |
@@ -28,7 +28,7 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Frost nova | Players around it freeze, as in powder snow; leather armor keeps it off | 25 | 55 |
 | Grapple | Yanks the farthest player it fights and can see toward itself, off a pillar or across a ravine | 20 | 50 |
 | Obelisk | An end crystal that heals the boss until a player breaks it with a few hits | 35 | 80 |
-| Chain | Chains an archer who keeps away; straying past 8 blocks yanks them back and hurts. Three melee blows break it | 8 | 18 |
+| Chain | Chains an archer who keeps away and hauls them in like a rope: past 8 blocks, shorter as it goes, it pulls in heaves and hurts once a second; a sprint between heaves gains ground. Three melee blows break it | 8 | 18 |
 | Doubles | The boss vanishes in smoke and comes back among copies; a copy falls to one hit | 25 | 65 |
 | Enrage | Once, below 30% health: strength and speed until it dies | 15 | 60 |
 
