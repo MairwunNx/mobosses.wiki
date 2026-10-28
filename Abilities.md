@@ -15,7 +15,7 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 
 | Ability | What it does | Mythic from | Common from |
 |---|---|---|---|
-| Lightning | A bolt on every player the boss fights, however far, the rest around them; a lightning rod or copper next to a player draws that player’s bolt | 5 | 28 |
+| Lightning | A bolt on every player the boss fights, however far, the rest around them, 15% of them right into a player, up to three each; a lightning rod or copper next to a player draws that player’s bolts. Half the bolts set the ground alight for 8 seconds, never within 6 blocks of a claim (`lightning_aimed`, `lightning_fire`) | 5 | 28 |
 | Summoning | Calls [minions](Minions), up to 12 alive at a time | 12 | 34 |
 | Regeneration | Regeneration and resistance; clears its bad effects, burns arrows in its aura, slows players near it | 18 | 45 |
 | Fire ring | Fire around each player the boss fights, up to four, however far: on the ground, next to grass and trees, and on water as flames that burn whoever wades through (`fire_ring_near`). Never next to a house; a ring with room for less than a third of its fire doesn’t burn | 10 | 35 |
