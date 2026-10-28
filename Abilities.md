@@ -22,7 +22,7 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Web ring | Cobwebs around the player the boss fights, however far, and slowness inside | 14 | 38 |
 | Teleport strike | A teleport behind you | 30 | 70 |
 | Meteor shower | Waves of burning blocks over the player the boss fights, however far | 25 | 67 |
-| Arrow arc (ring of arrows) | Rings of arrows out of the boss in every direction, some with bad effects. An archer’s own aimed volley is the fan that flies at you | 10 | 30 |
+| Arrow arc (ring of arrows) | Rings of arrows out of the boss in every direction, some with bad effects; a boss high over the fight aims them down at the ground around it. An archer’s own aimed volley is the fan that flies at you | 10 | 30 |
 | Arrow rain | Waves of arrows falling on a square around the player the boss fights, however far | 30 | 75 |
 | Shockwave | A slam that hurts and throws back the players around it | 15 | 40 |
 | Frost nova | Players around it freeze, as in powder snow; leather armor keeps it off | 25 | 55 |
@@ -30,6 +30,7 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Obelisk | An end crystal that heals the boss until a player breaks it with a few hits | 35 | 80 |
 | Chain | Chains an archer who keeps away and hauls them in like a rope: past 8 blocks, shorter as it goes, it pulls in heaves and hurts once a second; a sprint between heaves gains ground. Three melee blows break it | 8 | 18 |
 | Doubles | The boss vanishes in smoke and comes back among copies; a copy falls to one hit | 25 | 65 |
+| Blindness | Ink and a warning, then a second later blindness on every player in the fight within 10–16 blocks, for 3–11 seconds by level; run 8 blocks past the radius and it lifts early | 15 | 45 |
 | Enrage | Once, below 30% health: strength and speed until it dies | 15 | 60 |
 
 Each ability’s switch, cooldown, and numbers by level live in `abilities.yml`.
