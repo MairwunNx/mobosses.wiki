@@ -18,11 +18,11 @@ Each class unlocks them at its own boss levels, set in `ability_thresholds` in `
 | Lightning | A bolt on every player the boss fights, however far, the rest around them; a lightning rod or copper next to a player draws that player’s bolt | 5 | 28 |
 | Summoning | Calls [minions](Minions), up to 12 alive at a time | 12 | 34 |
 | Regeneration | Regeneration and resistance; clears its bad effects, burns arrows in its aura, slows players near it | 18 | 45 |
-| Fire ring | Fire on the ground around the player the boss fights, however far; where grass, leaves, or a claim leave less than a third of a ring, the boss casts something else | 10 | 35 |
+| Fire ring | Fire around each player the boss fights, up to four, however far: on the ground, next to grass and trees, and on water as flames that burn whoever wades through (`fire_ring_near`). Never next to a house; a ring with room for less than a third of its fire doesn’t burn | 10 | 35 |
 | Web ring | Cobwebs around the player the boss fights, however far, and slowness inside | 14 | 38 |
 | Teleport strike | A teleport behind you | 30 | 70 |
 | Meteor shower | Waves of burning blocks over the player the boss fights, however far | 25 | 67 |
-| Arrow arc | Rings of arrows out of the boss in every direction, some with bad effects | 10 | 30 |
+| Arrow arc (ring of arrows) | Rings of arrows out of the boss in every direction, some with bad effects. An archer’s own aimed volley is the fan that flies at you | 10 | 30 |
 | Arrow rain | Waves of arrows falling on a square around the player the boss fights, however far | 30 | 75 |
 | Shockwave | A slam that hurts and throws back the players around it | 15 | 40 |
 | Frost nova | Players around it freeze, as in powder snow; leather armor keeps it off | 25 | 55 |
