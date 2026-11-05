@@ -28,7 +28,9 @@ Your pets’ damage counts as yours. In experience it is worth almost all of you
 
 ## How you lose progress
 
-Dying to a boss, by its blow, its shot, or its ability, burns your progress toward the next level. The level itself stays (`progression.death_penalty`). Death also takes your survival bonus; see [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
+Dying to a boss, by its blow, its shot, or its ability, burns your progress toward the next level. The level itself stays (`progression.death_penalty`).
+
+Dying again and again does cost levels, since 2.19.0. From the third death to bosses in a row, with no boss killed between, each death also drops your level by one, to the least experience of the level below, but never under level 1. A kill that counts for you ends the streak. `progression.death_demotion` sets how many deaths in a row start it, 3 by default; 0 turns it off. Death also takes your survival bonus; see [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
 
 `/mobosses reset` starts you over on purpose: it wipes your level, experience, and kills after you confirm. Spawn and reward cooldowns stay.
 
@@ -50,7 +52,7 @@ Mo’Bosses adds advancements in a tab of their own (press L). The game shows it
 | Levels | Reach level 10, 25, 50, 75, and 100 |
 | Kills | Defeat 10, 100, 500, and 1,000 bosses |
 | Classes | Defeat an Uncommon, Rare, Epic, Legendary, and Mythic boss |
-| Bestiary | Defeat a boss of every kind; then a Mythic one of every kind |
+| Bestiary | Defeat a boss of every kind; then a Mythic one of every kind. Both show how many kinds you have, as the game’s own “Monsters Hunted” does |
 | Feats | Break an obelisk; break a chain; defeat a boss while its doubles stand; defeat one in its second phase; defeat a level 50 boss alone; defeat a level 30 boss without taking a hit; defeat one under a full moon; avenge your death on a boss of its kind within 10 minutes |
 
 The game shows every player the same advancement text, so it comes in one language: `achievements.language` in `config.yml`, or `locales.default` when empty. A change of language applies after a restart. `achievements.enabled: false` turns them off.
