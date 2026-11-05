@@ -72,7 +72,7 @@ Every condition is optional. `type` takes a boss type or a list of them, `class`
 | On Paper | On the mods |
 |---|---|
 | GriefPrevention and WorldGuard | Flan, Open Parties and Claims, and the mods behind Common Protection API, like GOML, under `protection.claims` |
-| PlaceholderAPI and MiniPlaceholders | Text Placeholder API: `<papi:…>` tags in messages, and `%mobosses:level%`, `%mobosses:xp%`, and `%mobosses:kills%` for other mods |
+| PlaceholderAPI and MiniPlaceholders | Text Placeholder API: `<papi:…>` tags in messages, and `%mobosses:level%`, `%mobosses:xp%`, `%mobosses:kills%`, `%mobosses:deaths%`, `%mobosses:streak%`, and `%mobosses:damage%` for other mods |
 | CoreProtect | none yet; temporary blocks still go back by themselves |
 | Plan | none yet |
 | LuckPerms | LuckPerms, through fabric-permissions-api on Fabric and NeoForge’s PermissionAPI |

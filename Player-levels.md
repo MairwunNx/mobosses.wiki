@@ -30,7 +30,7 @@ Your pets’ damage counts as yours. In experience it is worth almost all of you
 
 Dying to a boss, by its blow, its shot, or its ability, burns your progress toward the next level. The level itself stays (`progression.death_penalty`).
 
-Dying again and again does cost levels, since 2.19.0. From the third death to bosses in a row, with no boss killed between, each death also drops your level by one, to the least experience of the level below, but never under level 1. A kill that counts for you ends the streak. `progression.death_demotion` sets how many deaths in a row start it, 3 by default; 0 turns it off. Death also takes your survival bonus; see [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
+Dying again and again does cost levels, since 2.19.0. From the third death to bosses in a row, with no boss killed between, each death also drops your level by one, to the least experience of the level below, but never under level 1. A kill that counts for you ends the streak. `progression.death_demotion` sets how many deaths in a row start it, 3 by default; 0 turns it off. Your card shows every death to a boss and the streak so far, since 2.20.0. Death also takes your survival bonus; see [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
 
 `/mobosses reset` starts you over on purpose: it wipes your level, experience, and kills after you confirm. Spawn and reward cooldowns stay.
 
