@@ -51,7 +51,7 @@ It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/mine
 | `players/{player}` | A player’s card, by UUID or name: level, experience, kills, `deaths` to bosses, `streak` of deaths in a row, `damage` dealt to bosses killed, and rank |
 | `players/{player}/bestiary` | Kills and best level by boss type and class |
 | `leaderboards/{kills\|level\|experience\|deaths\|damage}?limit=10` | Players ranked the way WorldAPI ranks its own boards (1 to 500) |
-| `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class; and `abilities`, how many times each ability went off since the server started |
+| `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class; and `abilities`, how many times each ability went off since 2.20.1, kept in the database |
 | `bosses` | The bosses alive in loaded chunks, with health and coordinates; needs a token |
 
 Everything but `bosses` is public. Events arrive on WorldAPI’s WebSocket as `ext.mobosses.<event>`:
