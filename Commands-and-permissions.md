@@ -20,7 +20,7 @@ Everything goes through one command, `/mobosses`. It also answers to `/mb` and `
 
 With `mobosses.bosses`, the menu also lists the bosses in loaded chunks, nearest first. A click shows a boss’s details in the chat, Shift and a click takes you to it, and a right click, confirmed once, removes it without loot. While the list is open, each boss’s health, place, and fighters refresh every second. With `mobosses.reload` and `mobosses.killall`, the menu adds reload and remove-all buttons.
 
-With `mobosses.spawn`, the menu adds a button to spawn a boss, on Paper since 2.19.0. You pick the mob, then its class, then its level, a digit at a time with an arrow over each digit for one more and one under it for one less. Last comes the place: a grid of chunks around you, north at the top, with your head in the middle. Your head spawns the boss right on you. Any other chunk spawns it at that chunk’s safest spot at your height, on solid ground with room overhead and nothing that burns or pricks.
+With `mobosses.spawn`, the menu adds a button to spawn a boss: on Paper since 2.19.0, on Fabric and NeoForge since 2.20.0. You pick the mob, then its class, then its level, a digit at a time with an arrow over each digit for one more and one under it for one less. Last comes the place: a grid of chunks around you, north at the top, with your head in the middle. Your head spawns the boss right on you. Any other chunk spawns it at that chunk’s safest spot at your height, on solid ground with room overhead and nothing that burns or pricks.
 
 Abilities’ names for `abilities=` are their keys in `abilities.yml`, like `fire_ring` or `meteor_shower`, plus `enrage` and `phase_two`; tab completion lists them all. A boss keeps its list across restarts.
 
