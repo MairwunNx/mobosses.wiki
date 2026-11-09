@@ -23,7 +23,7 @@ On a dedicated server the database sits in `world/mobosses/`, and `database` in 
 ## Singleplayer and LAN
 
 - Every boss, ability, and reward works as on a server, and your level grows in each world on its own.
-- You read Mo’Bosses in your game’s language; nobody’s country is looked up.
+- You read Mo’Bosses in your game’s language. Nobody’s country is looked up.
 - You, the world’s owner, may run `/mobosses reload` and change the settings even without cheats. Spawning and removing bosses need cheats, as other commands that change the world do.
 - While the game is paused, Mo’Bosses’ timers pause too: a boss doesn’t leave and a cooldown doesn’t run out while you’re in the menu.
 
@@ -73,7 +73,7 @@ Every condition is optional. `type` takes a boss type or a list of them, `class`
 |---|---|
 | GriefPrevention and WorldGuard | Flan, Open Parties and Claims, and the mods behind Common Protection API, like GOML, under `protection.claims` |
 | PlaceholderAPI and MiniPlaceholders | Text Placeholder API: `<papi:…>` tags in messages, and `%mobosses:level%`, `%mobosses:xp%`, `%mobosses:kills%`, `%mobosses:deaths%`, `%mobosses:streak%`, and `%mobosses:damage%` for other mods |
-| CoreProtect | none yet; temporary blocks still go back by themselves |
+| CoreProtect | none yet, but temporary blocks still go back by themselves |
 | Plan | none yet |
 | LuckPerms | LuckPerms, through fabric-permissions-api on Fabric and NeoForge’s PermissionAPI |
 | WorldAPI and Allay | the same, as mods |

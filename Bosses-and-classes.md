@@ -26,7 +26,7 @@ Two things keep bosses from piling up, around mob farms and spawner rooms too:
 
 Both roll like any mob, 25% before the multipliers, and neither cooldowns nor crowds stop them: each is a fight someone set up. A built wither rolls through `BUILD_WITHER` in `spawn.allowed_spawn_reasons`. The dragon rolls whatever the list says, but never in a world’s first fight: only once it’s been beaten and someone brings it back with end crystals.
 
-As bosses they keep the game’s own health bar, in its own color, with the boss’s name, class, and level on it, in `locales.default`. They never despawn and never step out to reach you. Abilities that would move them, pull you up to them, copy them, or build around them stay off: teleport strike, grapple, chain, doubles, obelisk, fire ring, and web ring. The dragon summons phantoms and the wither wither skeletons, a pack for each player they fight, set on that player: phantoms over their head, skeletons beside them; and enrage’s Strength adds to their attacks. The dragon’s blows and breath grow with its level as its fireballs do, and it drops its loot at each player’s feet, since it dies over the exit portal. Their experience stays near the game’s own up to about level 30 and tops out like a level 100 Mythic’s.
+As bosses they keep the game’s own health bar, in its own color, with the boss’s name, class, and level on it, in `locales.default`. They never despawn and never step out to reach you. Abilities that would move them, pull you up to them, copy them, or build around them stay off: teleport strike, grapple, chain, doubles, obelisk, fire ring, and web ring. The dragon summons phantoms and the wither wither skeletons, a pack for each player they fight, set on that player: phantoms over their head, skeletons beside them. Enrage’s Strength adds to their attacks. The dragon’s blows and breath grow with its level as its fireballs do, and it drops its loot at each player’s feet, since it dies over the exit portal. Their experience stays near the game’s own up to about level 30 and tops out like a level 100 Mythic’s.
 
 ## Classes
 
@@ -56,7 +56,7 @@ Each stat is the mob’s own value, times the class multiplier, times a curve by
 - **Creepers.** The blast widens with the level: 3 to 8 blocks, or 6 to 11 when charged. A creeper that blows itself up gives nobody anything.
 - **Never weaker than vanilla.** A level 1 boss has at least its mob’s health, damage, and armor.
 
-`./gradlew balance` prints these curves for your own config; see [Building from source](Building-from-source).
+`./gradlew balance` prints these curves for your own config. See [Building from source](Building-from-source).
 
 ## Difficulty
 
@@ -70,7 +70,7 @@ The game's difficulty grades each new boss: a world's own on Paper, the server's
 | Hard | 1.0, the balance as built |
 | Hardcore | 1.2333333339 |
 
-Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × weight`. Health and damage take all of it, so a normal boss has about 88% of a hard one’s health. Armor, minions per summon, and the spawn chance take half; cooldowns divide by half of it, so a hardcore boss casts about 12% more often. The vanilla experience it drops takes all of it, and Mo’Bosses experience follows its health. Loot, rewards, and levels stay the same on every difficulty. A boss is never weaker than its vanilla mob on any of them.
+Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × weight`. Health and damage take all of it, so a normal boss has about 88% of a hard one’s health. Armor, minions per summon, and the spawn chance take half. Cooldowns divide by half of it, so a hardcore boss casts about 12% more often. The vanilla experience it drops takes all of it, and Mo’Bosses experience follows its health. Loot, rewards, and levels stay the same on every difficulty. A boss is never weaker than its vanilla mob on any of them.
 
 `difficulty` in `config.yml` holds the modifiers and the weights. `enabled: false` plays every difficulty but peaceful as hard, as before 2.11.
 
@@ -81,12 +81,12 @@ Each part of a boss takes its weight of the modifier: `1 + (modifier − 1) × w
 ## In the fight
 
 - **Boss bar.** Hitting a boss shows you its health bar, until you walk 64 blocks away (`boss_bar`).
-- **Names.** Each player reads the name over a boss in their own language (`name_tags.per_player`); see [Languages](Languages).
+- **Names.** Each player reads the name over a boss in their own language (`name_tags.per_player`). See [Languages](Languages).
 - **Announcements.** A new Epic boss or rarer tells the players within 64 blocks (`broadcast.spawns_from`).
 - **Groups.** A boss grows by 35% for each player past the first who truly fights it, up to six (`group_health`). Someone who only stands by changes nothing.
 - **Death.** Dying to a boss burns your progress toward the next level, never the level itself (`progression.death_penalty`).
 - **Whom it chases.** Each player’s damage counts as threat, fading by half every 6 seconds. A hit from a player whose threat beats that of the boss’s target by a quarter draws the boss to them, so a vanilla creeper no longer chases its first target while someone else hits it harder (`aggro` in `config.yml`).
-- **No tricks.** A boss never gets into a boat or a minecart and never goes through a portal. Hit it from where it can’t reach you, from a pillar, over a wall, or while it sits in a hole or under a trapdoor, and it steps out next to you: after 8 seconds when it can’t find a way to you, after 6 when it can’t move a block. When nothing next to you fits it, as on top of a pillar, it pulls you down instead, with slow falling. It does this once in 20 seconds at most. Within 3 blocks of it you’re in its reach and nothing counts; an archer that can see you just keeps shooting; flyers and guardians never step out. `anti_cheese` in `config.yml` holds the switches and the seconds. Damage from lava, falls, or cramming already earns nobody anything, since only players’ and their pets’ damage makes a share.
+- **No tricks.** A boss never gets into a boat or a minecart and never goes through a portal. Hit it from where it can’t reach you, from a pillar, over a wall, or while it sits in a hole or under a trapdoor, and it steps out next to you: after 8 seconds when it can’t find a way to you, after 6 when it can’t move a block. When nothing next to you fits it, as on top of a pillar, it pulls you down instead, with slow falling. It does this once in 20 seconds at most. Within 3 blocks of it you’re in its reach and nothing counts. An archer that can see you just keeps shooting, and flyers and guardians never step out. `anti_cheese` in `config.yml` holds the switches and the seconds. Damage from lava, falls, or cramming already earns nobody anything, since only players’ and their pets’ damage makes a share.
 
 ## When a boss leaves
 

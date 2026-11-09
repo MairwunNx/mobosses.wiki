@@ -14,13 +14,13 @@ This page covers the stack, the tests, how to check a change on a real server, a
 
 There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
 
-- the formulas: the curves against numbers from the 1.12.0 jar, and the 2.1 progression on its own;
-- the bundled files and the language files (`ResourcesTest`);
-- 1.x files, which must keep loading;
-- the language resolver and the codec;
-- the SQLite store with a 1.x schema.
+- the formulas: the curves against numbers from the 1.12.0 jar, and the 2.1 progression on its own
+- the bundled files and the language files (`ResourcesTest`)
+- 1.x files, which must keep loading
+- the language resolver and the codec
+- the SQLite store with a 1.x schema
 
-`./gradlew build` runs them all; they live in `core/src/test`, since none needs Bukkit.
+`./gradlew build` runs them all. They live in `core/src/test`, since none needs Bukkit.
 
 ## Check a change on a real server
 
@@ -42,7 +42,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
      --ignore "Plan\] Failed to enable geolocation"
    ```
 
-   The console must give coordinates to `spawn`; a flat world’s ground is at y -60. Pass `--dir` to keep the folder and run it again: bosses spawned in the first run must come back in the second.
+   The console must give coordinates to `spawn`. A flat world’s ground is at y -60. Pass `--dir` to keep the folder and run it again: bosses spawned in the first run must come back in the second.
 3. For CoreProtect logging, build CoreProtect’s `master` with `-Dproject.branch=development` until a release supports 26.3.
 4. Natural spawns, fights, abilities, boss bars, names over mobs, and loot need a game client on Paper: a player has to stand near the mobs and hit them. So do Allay’s tools, which run when a player asks Allay.
 5. The mods. Their game tests run on a real server for each loader: a boss’s data and stats, difficulty, a save and a load, boats and portals, natural spawns, a solo kill’s payout and loot, temporary blocks, the advancements, the trigger, and every ability cast once. The client tests open a singleplayer world in a game window, check where Mo’Bosses keeps its files, the language, the owner’s rights, a spawn, the settings screen, and the loot pages in JEI and REI, and save screenshots of them:
@@ -52,7 +52,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
    caffeinate -d ./gradlew :fabric:runClientGameTest :neoforge:runClientGameTest
    ```
 
-   On macOS a sleeping display stalls the game window before the menu; `caffeinate -d` keeps it awake. Then a dedicated server each, as the Paper check: `.claude/scripts/fabric_smoke.py` and `neoforge_smoke.py`, with the commands in `CLAUDE.md`. To play by hand: `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
+   On macOS a sleeping display stalls the game window before the menu, and `caffeinate -d` keeps it awake. Then a dedicated server each, as the Paper check: `.claude/scripts/fabric_smoke.py` and `neoforge_smoke.py`, with the commands in `CLAUDE.md`. To play by hand: `./gradlew :fabric:runClient` or `./gradlew :neoforge:runClient`.
 
 ## Keeping it current
 

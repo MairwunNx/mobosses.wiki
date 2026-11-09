@@ -17,12 +17,12 @@ The packages stay the same in every module, so a class moves between `core` and 
 |---|---|
 | `MoBossesPlugin.kt` | Startup, `reload()`, and shutdown. Reload reads every file again and keeps the plugin, its command, and its bosses running |
 | `MoBossesCommand.kt` | `/mobosses` and its subcommands, with suggestions |
-| `config/` | One model per file (`Settings`, `AbilitySettings`, `Classes`, `BossSpec`, `MinionSettings`, `RewardSettings`, `LootTable`), read by `Configs` through kaml, not strict. `Yamls.decode` drops a value that doesn’t fit, with a warning, so it takes its default; `Ids` resolves game ids against the registries, 1.x enum names included |
+| `config/` | One model per file (`Settings`, `AbilitySettings`, `Classes`, `BossSpec`, `MinionSettings`, `RewardSettings`, `LootTable`), read by `Configs` through kaml, not strict. `Yamls.decode` drops a value that doesn’t fit, with a warning, so it takes its default. `Ids` resolves game ids against the registries, 1.x enum names included |
 | `algebra/` | The math, pure: `Curves` (the shared growth curve), `Stats` (health, damage, armor, vanilla experience), `Leveling` (player levels, boss levels, relevance), `Rolls` (minions, cooldowns, weighted picks) |
 | `boss/` | `Catalog` (configs with ids resolved), `Bosses` (live bosses: make, adopt, forget), `BossFactory` and `Equipment` (stats and gear), `Boss` (the fight state, kept on the entity through `Keys` and `Codec`), `Minions`, `NameTags`, `BossBars`, `Visuals`, `Decoys`, `Despawns` |
 | `spawn/` | `SpawnListener` (events), `NaturalSpawns` (the roll and the level), `SpawnLimiter` (cooldowns per player, the cap on bosses nearby), `FullMoon`, `SurvivalBonus` |
 | `combat/` | `DamageListener` (shares, bars, abilities on hit), `DeathListener` (experience, kills, loot, rewards, the kill message), `Shares`, `Loot`, `Rewards`, `GroupHealth`, `SpawnerFatigue` |
-| `ability/` | `Ability` and its context `Cast`; `Abilities` picks one on a hit; `kinds/` holds one object per shared ability and `signature/` one per boss type’s own; `Targets` decides who may be hit and where the ground is; `Arrows` shoots for the arrow abilities |
+| `ability/` | `Ability` and its context `Cast`. `Abilities` picks one on a hit. `kinds/` holds one object per shared ability and `signature/` one per boss type’s own. `Targets` decides who may be hit and where the ground is. `Arrows` shoots for the arrow abilities |
 | `achievement/` | The advancements tab: `Achievement` lists them, `Achievements` loads and grants them |
 | `menu/` | `Stats` (cards, the board, boss counts, from the database off the server thread), `Menu`, `Bestiary`, `BossList`, `LanguagePage`, `MenuListener` |
 | `progress/` | Players’ levels and boss statistics: `Progression` (a cache filled at login), `Store` (Exposed over SQLite, MySQL/MariaDB, or PostgreSQL) on a thread of its own, `Tables`, `DeathPenalty` |
@@ -32,8 +32,8 @@ The packages stay the same in every module, so a class moves between `core` and 
 
 ## Rules that keep it working
 
-- **Threads.** Bukkit calls stay on the server thread; the database and GeoIP downloads run off it. PlaceholderAPI, Plan, and MiniPlaceholders may ask from any thread, so they read only the progress cache and counts the server thread keeps.
-- **What a boss is.** Any entity that carries `mobosses:type`, `mobosses:class`, and `mobosses:level`. Fight state that must outlive a restart (damage shares, cooldowns, enrage) lives on the boss; cooldowns that must outlive a relog (rewards, spawns) live on the player. Never keep it only in memory, and never force-load chunks for a boss.
+- **Threads.** Bukkit calls stay on the server thread. The database and GeoIP downloads run off it. PlaceholderAPI, Plan, and MiniPlaceholders may ask from any thread, so they read only the progress cache and counts the server thread keeps.
+- **What a boss is.** Any entity that carries `mobosses:type`, `mobosses:class`, and `mobosses:level`. Fight state that must outlive a restart (damage shares, cooldowns, enrage) lives on the boss. Cooldowns that must outlive a relog (rewards, spawns) live on the player. Never keep it only in memory, and never force-load chunks for a boss.
 - **Names.** Names over mobs are `TextDisplay` passengers, not saved, invisible by default, and shown per player by `NameTags`.
 - **Ability entities**, like meteors and arrows, are `isPersistent = false`, so a restart never brings one back.
 - **Blocks.** Abilities change blocks only through `BlockChanges.set` or `setFor`. That asks the guards, logs to CoreProtect before the change, in the same tick, and restores temporary blocks on shutdown.
@@ -41,7 +41,7 @@ The packages stay the same in every module, so a class moves between `core` and 
 - **Never weaker than vanilla.** `BossFactory` keeps every stat at least the mob’s own, and `Equipment` puts on only stronger pieces of the same kind.
 - **Core stays platform-free.** Nothing in `core` imports `org.bukkit`, `io.papermc`, or `net.minecraft`, so the mods can share it.
 - **Optional plugins** are `compileOnly` and `join-classpath` in `paper-plugin.yml`. Their classes are touched only after checking the plugin is enabled. WorldGuard flags register in `onLoad`, the only time WorldGuard takes them.
-- **Game ids** stay strings in the config models and resolve in `Catalog`; a bad one logs a warning and drops out, never failing the file.
+- **Game ids** stay strings in the config models and resolve in `Catalog`. A bad one logs a warning and drops out, never failing the file.
 - **Player text** goes into messages through `Placeholder.unparsed`. PlaceholderAPI goes through the `<papi:…>` tag only.
 - **The database.** The table `player_progress` keeps 1.x’s name, columns, and index. Progress changes go through `Store.add`, which reads and writes in one transaction.
 

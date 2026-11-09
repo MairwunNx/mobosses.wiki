@@ -22,7 +22,7 @@ Two things come in one language for everyone, since the game shows them the same
 ## Change a text
 
 1. Open `plugins/MoBosses/lang/<language>.yml`. It holds the messages and the names of classes, bosses, minions, and loot items.
-2. Change the text. Messages are [MiniMessage](https://docs.advntr.dev/minimessage/format); the comments above each one list its tags.
+2. Change the text. Messages are [MiniMessage](https://docs.advntr.dev/minimessage/format). The comments above each one list its tags.
 3. Run `/mobosses reload`.
 
 A key missing from a file comes from the default language, then from English. An empty text turns a message off.

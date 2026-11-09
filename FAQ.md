@@ -13,11 +13,11 @@ Check these in order:
 
 ## Bosses are too strong or too weak.
 
-A boss takes the average level of the players near it, so it follows your players. To shift every boss, change `formula.health` and `formula.damage` in `config.yml`; to make strong classes rarer, lower their `chance` in `classes.yml`. `./gradlew balance` prints the curves before you commit to them.
+A boss takes the average level of the players near it, so it follows your players. To shift every boss, change `formula.health` and `formula.damage` in `config.yml`. To make strong classes rarer, lower their `chance` in `classes.yml`. `./gradlew balance` prints the curves before you commit to them.
 
 ## I hit a boss and got no loot.
 
-Loot needs about 28% of the boss’s health from you, less in a group. The chat tells you after each kill why you got less (`broadcast.kill_notes`). Pets count as you; fire counts for whoever lit it.
+Loot needs about 28% of the boss’s health from you, less in a group. The chat tells you after each kill why you got less (`broadcast.kill_notes`). Pets count as you, and fire counts for whoever lit it.
 
 ## Can players farm bosses at a mob farm?
 

@@ -1,4 +1,4 @@
-Mo’Bosses works with a few popular plugins when they run; the mods’ counterparts are on [Fabric and NeoForge](Mods#integrations). None is required, and each one turns on by itself: install it, restart, and the log says what Mo’Bosses found.
+Mo’Bosses works with a few popular plugins when they run. The mods’ counterparts are on [Fabric and NeoForge](Mods#integrations). None is required, and each one turns on by itself: install it, restart, and the log says what Mo’Bosses found.
 
 ## PlaceholderAPI
 
@@ -10,10 +10,10 @@ With [PlaceholderAPI](https://modrinth.com/plugin/placeholderapi) installed, sco
 | `%mobosses_xp%` | Their Mo’Bosses experience (`%mobosses_experience%` works too) |
 | `%mobosses_kills%` | Bosses they helped kill |
 | `%mobosses_deaths%` | Times a boss killed them, since 2.20.0 |
-| `%mobosses_streak%` | Deaths to bosses in a row, with no kill between; from the third, each costs a level |
+| `%mobosses_streak%` | Deaths to bosses in a row, with no kill between. From the third, each costs a level |
 | `%mobosses_damage%` | Health they took from bosses that died, whole |
 
-They read only players who are online; anyone else shows 0, or level 1.
+They read only players who are online. Anyone else shows 0, or level 1.
 
 In Mo’Bosses’ own messages, write `<papi:name>` to show `%name%` for the player who reads it. Mo’Bosses doesn’t look for `%…%` in your text, so a percent sign stays a percent sign.
 
@@ -41,7 +41,7 @@ Plan keeps the last values while a player is away.
 
 ## WorldAPI
 
-With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data; WorldAPI reads it on request.
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data, and WorldAPI reads it on request.
 
 It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/minecraft-worldapi/wiki/Expansions). With an older WorldAPI the log says `WorldAPI is too old for Mo’Bosses' data`, and the rest of Mo’Bosses works as usual.
 
@@ -51,8 +51,8 @@ It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/mine
 | `players/{player}` | A player’s card, by UUID or name: level, experience, kills, `deaths` to bosses, `streak` of deaths in a row, `damage` dealt to bosses killed, and rank |
 | `players/{player}/bestiary` | Kills and best level by boss type and class |
 | `leaderboards/{kills\|level\|experience\|deaths\|damage}?limit=10` | Players ranked the way WorldAPI ranks its own boards (1 to 500) |
-| `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class; and `abilities`, how many times each ability went off since 2.20.1, kept in the database |
-| `bosses` | The bosses alive in loaded chunks, with health and coordinates; needs a token |
+| `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class. Also `abilities`: how many times each ability went off since 2.20.1, kept in the database |
+| `bosses` | The bosses alive in loaded chunks, with health and coordinates. Needs a token |
 
 Everything but `bosses` is public. Events arrive on WorldAPI’s WebSocket as `ext.mobosses.<event>`:
 
@@ -87,7 +87,7 @@ Mo’Bosses gives it four tools through Allay’s [expansion API](https://github
 | Tool | What the model learns | In public questions |
 |---|---|---|
 | `x_mobosses_classes` | The six classes: each one’s name, its share of new bosses in percent, its multipliers, and the boss level each ability starts at | yes |
-| `x_mobosses_bosses` | The mobs that become bosses: spawn and bonus loot chances, the minion each summons, and its signature abilities; and whether bosses spawn by themselves here | yes |
+| `x_mobosses_bosses` | The mobs that become bosses: spawn and bonus loot chances, the minion each summons, and its signature abilities. Also whether bosses spawn by themselves here | yes |
 | `x_mobosses_hunt` | The asker’s level, experience and what the next level needs, kills, place among hunters, when a boss may come near them again, their survival bonus, whether dying burns progress, and their bestiary | no |
 | `x_mobosses_nearby` | The bosses within 64 blocks of the asker, nearest first: type, class, level, health, enrage and second phase, coordinates, and distance | no |
 

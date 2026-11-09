@@ -13,7 +13,7 @@ The boss appears two blocks ahead of you. From the console, add coordinates and 
 
 ## 2. Beat it
 
-Hit the boss, and its health bar shows up for you. Every hit may set off one of its [abilities](Abilities); the warning shows over your hotbar. When it dies, the chat tells you what you got and, line by line, why it was less or more.
+Hit the boss, and its health bar shows up for you. Every hit may set off one of its [abilities](Abilities). The warning shows over your hotbar. When it dies, the chat tells you what you got and, line by line, why it was less or more.
 
 ## 3. Check your progress
 
@@ -38,7 +38,7 @@ ZOMBIE:
   spawn_chance: 0.15 # 15% instead of the bundled 9%
 ```
 
-Run `/mobosses reload`, and new zombies roll with the new chance. No restart needed; bosses already around keep fighting.
+Run `/mobosses reload`, and new zombies roll with the new chance. No restart needed: bosses already around keep fighting.
 
 ## 5. Look at the rest when you need it
 

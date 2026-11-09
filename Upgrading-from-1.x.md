@@ -12,8 +12,8 @@ Mo’Bosses 2 loads your 1.x files and your database as they are. Players keep t
 - **Messages.** `messages.yml` is no longer read. Messages live in `lang/`, one file per language ([Languages](Languages)). Their switches moved to `broadcast` in `config.yml`, and the kill sound to `kill_sound`.
 - **The default language.** `language: ru` in `config.yml` still sets it, until you set `locales.default`.
 - **Fixed names.** A `name` in `bosses.yml` or `minions.yml`, or a `display_name` in `classes.yml`, shows to everyone as before. Remove it to use the names in `lang/`, each player in their own language.
-- **Loot names.** Loot with `title` and `lore` works the same; the bundled loot uses `id` instead ([Loot and rewards](Loot-and-rewards#an-entry-in-loottableyml)).
-- **Boss bars.** `boss_bar.style` takes `NOTCHED_20` and the like; `SEGMENTED_20` still works.
+- **Loot names.** Loot with `title` and `lore` works the same. The bundled loot uses `id` instead ([Loot and rewards](Loot-and-rewards#an-entry-in-loottableyml)).
+- **Boss bars.** `boss_bar.style` takes `NOTCHED_20` and the like, and `SEGMENTED_20` still works.
 - **New bosses and abilities.** An old `bosses.yml` lacks the bosses 2.1 added, and an old `classes.yml` the levels for its new abilities, which stay off until you add them.
 
 ## Get the new parts

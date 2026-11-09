@@ -16,11 +16,11 @@ Your level comes from the Mo’Bosses experience you gather. A kill is worth mor
 
 The first levels take two or three kills each, and the climb steepens past level 65. About 400 kills take you to 100, as `./gradlew balance` prints for your own config. `/mobosses info` shows how far you are on the way to the next level.
 
-A kill counts toward your kills, achievements, and bestiary when you dealt 15% of the boss’s health and the boss wasn’t far below you. Kills don’t raise your level since 2.11.0; experience does.
+A kill counts toward your kills, achievements, and bestiary when you dealt 15% of the boss’s health and the boss wasn’t far below you. Kills don’t raise your level since 2.11.0: experience does.
 
 Bosses below your level give you less, so farming weak ones levels nobody up (`progression.relevance`). Levels compare by ratio, so a few levels apart mean little to newcomers:
 
-- A boss a few levels below you costs a little of the experience; one at half your level, most of it.
+- A boss a few levels below you costs a little of the experience. One at half your level costs most of it.
 - A level 80 player still counts a kill on a level 60 boss, but not on a level 40 one.
 - A boss above your level gives a little more, up to half again as much.
 
@@ -30,7 +30,7 @@ Your pets’ damage counts as yours. In experience it is worth almost all of you
 
 Dying to a boss, by its blow, its shot, or its ability, burns your progress toward the next level. The level itself stays (`progression.death_penalty`).
 
-Dying again and again does cost levels, since 2.19.0. From the third death to bosses in a row, with no boss killed between, each death also drops your level by one, to the least experience of the level below, but never under level 1. A kill that counts for you ends the streak. `progression.death_demotion` sets how many deaths in a row start it, 3 by default; 0 turns it off. Your card shows every death to a boss and the streak so far, since 2.20.0. Death also takes your survival bonus; see [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
+Dying again and again does cost levels, since 2.19.0. From the third death to bosses in a row, with no boss killed between, each death also drops your level by one, to the least experience of the level below, but never under level 1. A kill that counts for you ends the streak. `progression.death_demotion` sets how many deaths in a row start it, 3 by default, and 0 turns it off. Your card shows every death to a boss and the streak so far, since 2.20.0. Death also takes your survival bonus. See [Bosses and classes](Bosses-and-classes#how-a-mob-becomes-a-boss).
 
 `/mobosses reset` starts you over on purpose: it wipes your level, experience, and kills after you confirm. Spawn and reward cooldowns stay.
 
@@ -40,7 +40,7 @@ Dying again and again does cost levels, since 2.19.0. From the third death to bo
 - **`/mobosses top`** lists the best hunters.
 - **The menu.** `/mobosses` opens your card, the best hunters, the bosses by class, your bestiary, your language, and a button to start over.
 - **The bestiary**, in the menu, keeps every boss type you’ve beaten, with your kills and best level in each class. A type you never beat shows as a gray “???”. It counts from 2.4 on.
-- **Other plugins.** Scoreboards, TAB, and Plan can show your level; see [Integrations](Integrations).
+- **Other plugins.** Scoreboards, TAB, and Plan can show your level. See [Integrations](Integrations).
 
 ## Achievements
 
@@ -48,12 +48,12 @@ Mo’Bosses adds advancements in a tab of their own (press L). The game shows it
 
 | Group | Achievements |
 |---|---|
-| The hunt | Strike a boss; defeat your first one |
+| The hunt | Strike a boss, then defeat your first one |
 | Levels | Reach level 10, 25, 50, 75, and 100 |
 | Kills | Defeat 10, 100, 500, and 1,000 bosses |
 | Classes | Defeat an Uncommon, Rare, Epic, Legendary, and Mythic boss |
-| Bestiary | Defeat a boss of every kind; then a Mythic one of every kind. Both show how many kinds you have, as the game’s own “Monsters Hunted” does |
-| Feats | Break an obelisk; break a chain; defeat a boss while its doubles stand; defeat one in its second phase; defeat a level 50 boss alone; defeat a level 30 boss without taking a hit; defeat one under a full moon; avenge your death on a boss of its kind within 10 minutes |
+| Bestiary | Defeat a boss of every kind, then a Mythic one of every kind. Both show how many kinds you have, as the game’s own “Monsters Hunted” does |
+| Feats | Break an obelisk, break a chain, defeat a boss while its doubles stand, defeat one in its second phase, defeat a level 50 boss alone, defeat a level 30 boss without taking a hit, defeat one under a full moon, and avenge your death on a boss of its kind within 10 minutes |
 
 The game shows every player the same advancement text, so it comes in one language: `achievements.language` in `config.yml`, or `locales.default` when empty. A change of language applies after a restart. `achievements.enabled: false` turns them off.
 
@@ -63,6 +63,6 @@ Up to 2.10, kills raised your level along with experience. When 2.11.0 first ope
 
 ## Where levels live
 
-Players’ levels live in `bosses.db`, an SQLite file, unless you point Mo’Bosses at MySQL, MariaDB, or PostgreSQL; see [Configuration](Configuration#database).
+Players’ levels live in `bosses.db`, an SQLite file, unless you point Mo’Bosses at MySQL, MariaDB, or PostgreSQL. See [Configuration](Configuration#database).
 
 Next: [Claims and protection](Claims-and-protection)

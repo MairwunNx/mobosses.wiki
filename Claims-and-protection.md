@@ -56,6 +56,6 @@ With [CoreProtect](https://modrinth.com/plugin/coreprotect) installed, every blo
    /co rollback u:#mobosses t:1h r:50
    ```
 
-CoreProtect’s API takes block changes only, so the loot bosses drop stays out of its log; bosses never open containers. Rename the user with `coreprotect.user`, or turn logging off with `coreprotect.enabled: false`.
+CoreProtect’s API takes block changes only, so the loot bosses drop stays out of its log. Bosses never open containers. Rename the user with `coreprotect.user`, or turn logging off with `coreprotect.enabled: false`.
 
 Next: [Commands and permissions](Commands-and-permissions)
