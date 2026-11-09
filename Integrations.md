@@ -41,18 +41,18 @@ Plan keeps the last values while a player is away.
 
 ## WorldAPI
 
-With [WorldAPI](https://modrinth.com/plugin/worldapi) 4.5.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data, and WorldAPI reads it on request.
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 4.5.0 or newer installed, Mo’Bosses shares its data for a site or a bot, and with 4.6.0 lets them spawn and remove bosses, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data, and WorldAPI reads it on request.
 
 It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/minecraft-worldapi/wiki/Expansions) 2, so WorldAPI’s `GET /extensions` lists each resource’s parameters and the fields of every answer and event. With an older WorldAPI the log says `WorldAPI is too old for Mo’Bosses' data: it needs 4.5.0 or newer`, and the rest of Mo’Bosses works as usual.
 
 | Resource | What it returns |
 |---|---|
-| `hunters?limit=10` | The best hunters by level, with kills, experience, deaths, the streak, and damage (1 to 500) |
+| `hunters?limit=10` | The best hunters by level, with kills, experience, deaths, the streak, and damage (1 to 50, as before 2.22.0) |
 | `players/{player}` | A player’s card, by UUID or name of someone who has played on the server: level, experience, kills, `deaths` to bosses, `streak` of deaths in a row, `damage` dealt to bosses killed, and rank |
 | `players/{player}/bestiary` | Kills and best level by boss type and class |
 | `leaderboards/{kills\|level\|experience\|deaths\|damage}?limit=10` | Players ranked the way WorldAPI ranks its own boards (1 to 500) |
 | `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class. Also `abilities`: how many times each ability went off since 2.20.1, kept in the database |
-| `bosses` | The bosses alive in loaded chunks, with health and coordinates. Needs a token |
+| `bosses` | The bosses alive in loaded chunks, with health and coordinates. Each one’s `uuid` is the id `DELETE bosses/{boss}` takes. Needs a token |
 
 Everything but `bosses` is public, and `bosses` shows coordinates only to tokens with `players:private`. Events arrive on WorldAPI’s WebSocket as `ext.mobosses.<event>`:
 
@@ -67,6 +67,23 @@ Everything but `bosses` is public, and `bosses` shows coordinates only to tokens
 | `boss.phase_two` | A boss entered its second phase | no |
 
 A boss’s or a player’s `location` reaches only clients that may see coordinates: WorldAPI leaves it out for the rest. WorldAPI’s own docs explain tokens and its `extensions.private` setting, which can close any of this.
+
+### Actions
+
+With WorldAPI 4.6.0 or newer, a client with a token that holds `world:write` can also spawn and remove bosses, so a bot or the MCP server can set up a fight. WorldAPI never lets a visitor without a token call them, and writes every call into its audit log. With WorldAPI 4.5 the log says `This WorldAPI takes no actions`, and the resources and events above work as usual.
+
+| Action | Body or path | What it does |
+|---|---|---|
+| `POST bosses/spawn` | `type` (required), `class` (`common` by default), `level` (1 by default), `count` 1 to 5, `at` (required): `{"world": "world", "x": 0, "y": 64, "z": 0}` | Spawns bosses at the place, as `/mobosses spawn` does and under its rules: they stay until killed, and protection applies unless `protection.admin_spawn_bypass` is on. Answers with each boss’s `uuid`, `type`, `class`, `level`, and `location` |
+| `DELETE bosses/{boss}` | a boss’s `uuid` from `bosses` or a spawn | Removes a live boss as `/mobosses killall` does: no loot, no experience, no kill for anyone. Answers with the boss it removed |
+
+An unknown type, a level past the server’s top, or a world that isn’t loaded answers 400 and says why, and an id no boss alive has answers 404. On Fabric and NeoForge a world is a dimension, as WorldAPI names it there: `overworld`, `the_nether`, `the_end`, or a mod’s `namespace:path`, and Paper’s `world`, `world_nether`, and `world_the_end` work too.
+
+```sh
+curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"type": "zombie", "class": "epic", "level": 40, "at": {"world": "world", "x": 0, "y": 64, "z": 0}}' \
+  https://example.com/worldapi/api/v1/extensions/mobosses/bosses/spawn
+```
 
 ### Grafana
 
