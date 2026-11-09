@@ -41,32 +41,32 @@ Plan keeps the last values while a player is away.
 
 ## WorldAPI
 
-With [WorldAPI](https://modrinth.com/plugin/worldapi) 3.4.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data, and WorldAPI reads it on request.
+With [WorldAPI](https://modrinth.com/plugin/worldapi) 4.5.0 or newer installed, Mo’Bosses shares its data for a site or a bot, under WorldAPI’s `/extensions/mobosses`. Mo’Bosses keeps the data, and WorldAPI reads it on request.
 
-It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/minecraft-worldapi/wiki/Expansions). With an older WorldAPI the log says `WorldAPI is too old for Mo’Bosses' data`, and the rest of Mo’Bosses works as usual.
+It shares through WorldAPI’s [expansion API](https://github.com/MairwunNx/minecraft-worldapi/wiki/Expansions) 2, so WorldAPI’s `GET /extensions` lists each resource’s parameters and the fields of every answer and event. With an older WorldAPI the log says `WorldAPI is too old for Mo’Bosses' data: it needs 4.5.0 or newer`, and the rest of Mo’Bosses works as usual.
 
 | Resource | What it returns |
 |---|---|
-| `hunters?limit=10` | The best hunters by level, with kills, experience, deaths, the streak, and damage (1 to 50) |
-| `players/{player}` | A player’s card, by UUID or name: level, experience, kills, `deaths` to bosses, `streak` of deaths in a row, `damage` dealt to bosses killed, and rank |
+| `hunters?limit=10` | The best hunters by level, with kills, experience, deaths, the streak, and damage (1 to 500) |
+| `players/{player}` | A player’s card, by UUID or name of someone who has played on the server: level, experience, kills, `deaths` to bosses, `streak` of deaths in a row, `damage` dealt to bosses killed, and rank |
 | `players/{player}/bestiary` | Kills and best level by boss type and class |
 | `leaderboards/{kills\|level\|experience\|deaths\|damage}?limit=10` | Players ranked the way WorldAPI ranks its own boards (1 to 500) |
 | `stats` | Bosses alive now, spawned, killed, and the players they killed (`playerKills`), in all and by type and class. Also `abilities`: how many times each ability went off since 2.20.1, kept in the database |
 | `bosses` | The bosses alive in loaded chunks, with health and coordinates. Needs a token |
 
-Everything but `bosses` is public. Events arrive on WorldAPI’s WebSocket as `ext.mobosses.<event>`:
+Everything but `bosses` is public, and `bosses` shows coordinates only to tokens with `players:private`. Events arrive on WorldAPI’s WebSocket as `ext.mobosses.<event>`:
 
 | Event | When | In WorldAPI’s history |
 |---|---|---|
-| `boss.killed` | Players killed a boss: its type, class, level, and each player’s share | yes |
-| `player.level_up` | A player reached a new Mo’Bosses level | yes |
-| `player.achievement` | A player earned an achievement | yes |
+| `boss.killed` | Players killed a boss: its type, class, level, and `location`, each player’s share, and the biggest one as `player` | yes |
+| `player.level_up` | A player reached a new Mo’Bosses level: `from`, `level`, the `player`, and their `location` | yes |
+| `player.achievement` | A player earned an achievement: its `id` and `title`, the `player`, and their `location` | yes |
 | `full_moon` | A full moon rose | yes |
-| `player.demoted` | Deaths to bosses in a row cost a player a level: `from`, `level`, and the `streak` | yes |
+| `player.demoted` | Deaths to bosses in a row cost a player a level: `from`, `level`, the `streak`, the `player`, and their `location` | yes |
 | `player.died_to_boss` | A boss killed a player, what progress it burned (`lost`), their deaths in a row (`streak`), and whether this one cost a level (`demoted`) | no |
 | `boss.phase_two` | A boss entered its second phase | no |
 
-WorldAPI’s own docs explain tokens and its `extensions.private` setting, which can close any of this.
+A boss’s or a player’s `location` reaches only clients that may see coordinates: WorldAPI leaves it out for the rest. WorldAPI’s own docs explain tokens and its `extensions.private` setting, which can close any of this.
 
 ### Grafana
 

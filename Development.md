@@ -33,12 +33,13 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
      --jar https://cdn.modrinth.com/data/HQyibRsN/versions/N2WfJ0ll/MiniPlaceholders-Paper-3.2.0.jar \
      --modrinth griefprevention --modrinth worldedit --modrinth worldguard \
      --jar https://github.com/allay-ai/minecraft/releases/download/v6.18.0/allay-spigot-6.18.0.jar \
-     --jar https://github.com/MairwunNx/minecraft-worldapi/releases/download/v4.2.0/worldapi-paper-4.2.0.jar \
+     --jar https://github.com/MairwunNx/minecraft-worldapi/releases/download/v4.5.0/worldapi-paper-4.5.0.jar \
      --command "forceload add 0 0" --command "mobosses spawn zombie 30 epic 0 -60 4 world" \
      --command "mobosses reload" --command "mobosses killall" \
      --expect "protection: GriefPrevention, WorldGuard" --expect "Bosses removed: 1" \
      --expect "Plan found" --expect "MiniPlaceholders found" \
      --expect "Expansion Mo’Bosses .* is on: 4 tools" --expect "WorldAPI found" \
+     --expect "MoBosses shares mobosses: 6 resources, 7 topics" \
      --ignore "Plan\] Failed to enable geolocation"
    ```
 
