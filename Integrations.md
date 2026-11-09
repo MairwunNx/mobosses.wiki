@@ -68,6 +68,16 @@ Everything but `bosses` is public. Events arrive on WorldAPI’s WebSocket as `e
 
 WorldAPI’s own docs explain tokens and its `extensions.private` setting, which can close any of this.
 
+### Grafana
+
+Since 2.21.0 each release carries `mobosses.json`, a Grafana dashboard of this data: bosses alive, spawned, and killed, by type and by class, the best hunters, abilities cast, and the latest fights. It reads WorldAPI through the [Infinity](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource/) data source:
+
+1. Add an Infinity data source whose base URL is your WorldAPI, like `https://example.com/worldapi/api/v1`.
+2. Import `mobosses.json` from the [latest release](https://github.com/MairwunNx/mobosses/releases/latest/download/mobosses.json).
+3. Pick that data source in the dashboard’s WorldAPI menu.
+
+Its panels read only what WorldAPI gives anonymous clients, so the data source needs no token unless your WorldAPI closes those resources.
+
 ## Allay
 
 With [Allay](https://github.com/allay-ai/minecraft) 6.17.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 4 tools`. An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.

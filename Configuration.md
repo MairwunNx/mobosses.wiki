@@ -39,6 +39,7 @@ A file you never changed follows the plugin: when a new version ships a differen
 | Quieter chat | the switches under `broadcast` in `config.yml` |
 | The plugin paused | `enabled: false` in `config.yml`: no new bosses or abilities; bosses already around stay |
 | More detail in the log | `debug: true` |
+| bStats off, on Paper | `metrics: false`, since 2.21.0 |
 
 Changing a formula moves every boss. `./gradlew balance --args=path/to/plugins/MoBosses` prints the curves for your files before you commit to them; see [Building from source](Building-from-source).
 
