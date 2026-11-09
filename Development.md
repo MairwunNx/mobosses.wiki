@@ -38,7 +38,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
      --command "mobosses reload" --command "mobosses killall" \
      --expect "protection: GriefPrevention, WorldGuard" --expect "Bosses removed: 1" \
      --expect "Plan found" --expect "MiniPlaceholders found" \
-     --expect "Expansion Mo’Bosses .* is on: 4 tools" --expect "WorldAPI found" \
+     --expect "Expansion Mo’Bosses .* is on: 8 tools, 203 items, a prompt" --expect "WorldAPI found" \
      --expect "MoBosses shares mobosses: 6 resources, 7 topics" \
      --ignore "Plan\] Failed to enable geolocation"
    ```
@@ -46,7 +46,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
    The console must give coordinates to `spawn`. A flat world’s ground is at y -60. Pass `--dir` to keep the folder and run it again: bosses spawned in the first run must come back in the second.
 3. For CoreProtect logging, build CoreProtect’s `master` with `-Dproject.branch=development` until a release supports 26.3.
 4. Natural spawns, fights, abilities, boss bars, names over mobs, and loot need a game client on Paper: a player has to stand near the mobs and hit them. So do Allay’s tools, which run when a player asks Allay.
-5. The mods. Their game tests run on a real server for each loader: a boss’s data and stats, difficulty, a save and a load, boats and portals, natural spawns, a solo kill’s payout and loot, temporary blocks, the advancements, the trigger, and every ability cast once. The client tests open a singleplayer world in a game window, check where Mo’Bosses keeps its files, the language, the owner’s rights, a spawn, the settings screen, and the loot pages in JEI and REI, and save screenshots of them:
+5. The mods. Their game tests run on a real server for each loader: a boss’s data and stats, difficulty, a save and a load, boats and portals, natural spawns, a solo kill’s payout and loot, temporary blocks, the advancements, the trigger, every ability cast once, and every Allay tool run through Allay’s API, with each answer under its 8000 characters. The client tests open a singleplayer world in a game window, check where Mo’Bosses keeps its files, the language, the owner’s rights, a spawn, the settings screen, and the loot pages in JEI and REI, and save screenshots of them:
 
    ```shell
    ./gradlew :fabric:runGameTest :neoforge:runGameTestServer

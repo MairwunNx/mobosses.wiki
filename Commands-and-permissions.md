@@ -34,7 +34,7 @@ Abilities’ names for `abilities=` are their keys in `abilities.yml`, like `fir
 | `mobosses.reset.others` | operators | `reset` for other players |
 | `mobosses.bosses` | operators | The list of bosses in the menu |
 | `mobosses.reload` | operators | `reload` |
-| `mobosses.spawn` | operators | `spawn`, and the menu’s spawn button |
+| `mobosses.spawn` | operators | `spawn`, the menu’s spawn button, and Allay’s spawn tool ([Integrations](Integrations#allay)) |
 | `mobosses.killall` | operators | `killall` |
 | `mobosses.config` | owners (level 4) | On Fabric and NeoForge: change the server’s settings from the [settings screen](Mods#the-settings-screen) |
 | `mobosses.admin` | operators | All of the above |

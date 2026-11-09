@@ -80,18 +80,24 @@ Its panels read only what WorldAPI gives anonymous clients, so the data source n
 
 ## Allay
 
-With [Allay](https://github.com/allay-ai/minecraft) 6.33.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 4 tools`. An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.
+With [Allay](https://github.com/allay-ai/minecraft) 6.33.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 8 tools, 203 items, a prompt` (the item count follows your loot table). An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.
 
-Mo’Bosses gives it four tools through Allay’s [expansion API 2](https://github.com/allay-ai/minecraft/wiki/Expansions), and a few lines on how bosses, classes, and levels work. Every tool only reads, so Allay offers them to every player, in `/askx` too.
+Mo’Bosses gives it eight tools through Allay’s [expansion API 2](https://github.com/allay-ai/minecraft/wiki/Expansions), and a few lines on how bosses, classes, levels, loot, rewards, spawner fatigue, and the full moon work. Every tool but `spawn` only reads, so Allay offers them to every player, in `/askx` too.
 
-| Tool | What the model learns | In public questions |
-|---|---|---|
-| `x_mobosses_classes` | The six classes: each one’s name, its share of new bosses in percent, its multipliers, and the boss level each ability starts at | yes |
-| `x_mobosses_bosses` | The mobs that become bosses: spawn and bonus loot chances, the minion each summons, and its signature abilities. Also whether bosses spawn by themselves here | yes |
-| `x_mobosses_hunt` | The asker’s level, experience and what the next level needs, kills, place among hunters, when a boss may come near them again, their survival bonus, whether dying burns progress, and their bestiary | no |
-| `x_mobosses_nearby` | The bosses within 64 blocks of the asker, nearest first: type, class, level, health, enrage and second phase, coordinates, and distance | no |
+| Tool | Arguments | What the model learns | In public questions |
+|---|---|---|---|
+| `x_mobosses_classes` | – | The six classes: each one’s name, its share of new bosses in percent, its multipliers, and the boss level each ability starts at | yes |
+| `x_mobosses_bosses` | `type` | The mobs that become bosses: spawn and bonus loot chances, the minion each summons, and its signature abilities. Also whether bosses spawn by themselves here. With `type`, that boss alone, in full: its experience multiplier, whether only adults or charged ones turn, whether it’s a world boss, each weapon and piece of armor with the level it starts at, and how many loot entries are its own | yes |
+| `x_mobosses_hunt` | – | The asker’s level, experience and what the next level needs, kills, place among hunters, when a boss may come near them again, their survival bonus in minutes and percent, whether a full moon is up and what it multiplies spawn chances by, whether dying burns progress, and their bestiary | no |
+| `x_mobosses_nearby` | – | The bosses within 64 blocks of the asker, nearest first: type, class, level, health, enrage and second phase, coordinates, distance, the abilities each has reached, the asker’s own share of its damage, how many players fight it, and how much its health grew for the group | no |
+| `x_mobosses_loot` | `class`, `level`, `type`, `item` | What a boss of a class, level, and type drops: the 20 likeliest items with each one’s chance to be one item a player gets, amount, and name, how many items a player who dealt enough damage gets, the share that takes alone, and the type’s bonus roll. With `item`, where that item comes from: the class, levels, and types that drop it. Without `class` it reads Common, without `level` the asker’s own level | yes |
+| `x_mobosses_abilities` | `ability` | Each ability with a line on what it does and the boss level it starts at in each class, and each signature move with its boss types. With `ability`, that one in full: what it does, a tip to counter it, its cooldown, reach, and damage from `abilities.yml`, and the health that sets it off | yes |
+| `x_mobosses_hunters` | `limit`, 1 to 10 | The best hunters by experience: place, level, kills, and experience. Allay names each player as its consent rules allow and leaves out vanished ones | yes |
+| `x_mobosses_spawn` | `type` (required), `class`, `level`, `count` 1 to 5 | Spawns bosses two blocks ahead of the asker, as `/mobosses spawn` does, with every rule of the command. For operators with `mobosses.spawn` alone, never in `/askx` | no |
 
-Names of bosses and classes come in the language Allay answers the player in. Allay’s `expansions.disabled` setting can switch Mo’Bosses’ tools off, as for any expansion.
+`nearby` names no other player and gives no one else’s share of the damage. Names of bosses, classes, and items come in the language Allay answers the player in. Allay’s `expansions.disabled` setting can switch Mo’Bosses’ tools off, as for any expansion.
+
+Mo’Bosses also hands Allay its loot table’s named drops, like the Apprentice’s Stone Blade: each one’s names in every language Mo’Bosses has, the item it’s made from, and which bosses drop it. Allay’s item search finds them by any of these names, and `/mobosses reload` updates them.
 
 ## Protection and logging
 
