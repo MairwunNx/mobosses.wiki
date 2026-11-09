@@ -50,10 +50,12 @@ Mo’Bosses adds advancements in a tab of their own (press L). The game shows it
 |---|---|
 | The hunt | Strike a boss, then defeat your first one |
 | Levels | Reach level 10, 25, 50, 75, and 100 |
-| Kills | Defeat 10, 100, 500, and 1,000 bosses |
+| Kills | Defeat 10, 100, 500, and 1,000 bosses. Each shows your kills toward it, like “347/1000” |
 | Classes | Defeat an Uncommon, Rare, Epic, Legendary, and Mythic boss |
 | Bestiary | Defeat a boss of every kind, then a Mythic one of every kind. Both show how many kinds you have, as the game’s own “Monsters Hunted” does |
 | Feats | Break an obelisk, break a chain, defeat a boss while its doubles stand, defeat one in its second phase, defeat a level 50 boss alone, defeat a level 30 boss without taking a hit, defeat one under a full moon, and avenge your death on a boss of its kind within 10 minutes |
+
+Kills and boss kinds from before an update count at your next login, and an achievement you have stays yours.
 
 The game shows every player the same advancement text, so it comes in one language: `achievements.language` in `config.yml`, or `locales.default` when empty. A change of language applies after a restart. `achievements.enabled: false` turns them off.
 
