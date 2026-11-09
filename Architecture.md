@@ -28,7 +28,7 @@ The packages stay the same in every module, so a class moves between `core` and 
 | `progress/` | Players’ levels and boss statistics: `Progression` (a cache filled at login), `Store` (Exposed over SQLite, MySQL/MariaDB, or PostgreSQL) on a thread of its own, `Tables`, `DeathPenalty` |
 | `lang/` | `Message`, `Languages`, `LanguageFiles`, `LocaleResolver`, `GeoIp`, `PlayerLanguages`, `LanguageChoices`, `Texts` (rendering, boss names, classes, minions) |
 | `protect/` | `Guard` and `Guards`, the GriefPrevention and WorldGuard adapters and flags, `BlockLog` and `CoreProtectLog`, and `BlockChanges` with `TemporaryBlocks`, the only way abilities touch blocks |
-| `hooks/` | PlaceholderAPI (`Expansion`, `Placeholders`), MiniPlaceholders (`MiniPlaceholderTags`), Plan (`PlanData`), WorldAPI (`BossesExpansion`, through WorldAPI’s expansion API 2, `com.mairwunnx:worldapi-expansion`, and `WorldApiLink`, which the rest of the plugin calls and which loads without WorldAPI), and Allay (`AllayBosses`, through Allay’s expansion API, `chat.allay:allay-expansion`, and `AllayLink`, the same way) |
+| `hooks/` | PlaceholderAPI (`Expansion`, `Placeholders`), MiniPlaceholders (`MiniPlaceholderTags`), Plan (`PlanData`), WorldAPI (`BossesExpansion`, through WorldAPI’s expansion API 2, `com.mairwunnx:worldapi-expansion`, and `WorldApiLink`, which the rest of the plugin calls and which loads without WorldAPI), and Allay (`AllayBosses`, through Allay’s expansion API 2, `chat.allay:allay-expansion`, and `AllayLink`, the same way) |
 
 ## Rules that keep it working
 

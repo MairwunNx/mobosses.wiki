@@ -80,9 +80,9 @@ Its panels read only what WorldAPI gives anonymous clients, so the data source n
 
 ## Allay
 
-With [Allay](https://github.com/allay-ai/minecraft) 6.17.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 4 tools`. An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.
+With [Allay](https://github.com/allay-ai/minecraft) 6.33.0 or newer installed, players can ask the AI helper about Mo’Bosses, and it answers from this server’s own settings instead of guessing. The log says `Allay found`, and Allay’s own line says `Expansion Mo’Bosses … is on: 4 tools`. An older Allay says in the log that it needs a newer one, and the rest of Mo’Bosses works as usual.
 
-Mo’Bosses gives it four tools through Allay’s [expansion API](https://github.com/allay-ai/minecraft/wiki/Expansions), and a few lines on how bosses, classes, and levels work. Every tool only reads, so Allay offers them to every player, in `/askx` too.
+Mo’Bosses gives it four tools through Allay’s [expansion API 2](https://github.com/allay-ai/minecraft/wiki/Expansions), and a few lines on how bosses, classes, and levels work. Every tool only reads, so Allay offers them to every player, in `/askx` too.
 
 | Tool | What the model learns | In public questions |
 |---|---|---|

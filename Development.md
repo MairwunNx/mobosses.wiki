@@ -32,7 +32,7 @@ There is no MockBukkit for Paper 26.3, so the tests cover the pure parts:
      --modrinth placeholderapi --modrinth plan \
      --jar https://cdn.modrinth.com/data/HQyibRsN/versions/N2WfJ0ll/MiniPlaceholders-Paper-3.2.0.jar \
      --modrinth griefprevention --modrinth worldedit --modrinth worldguard \
-     --jar https://github.com/allay-ai/minecraft/releases/download/v6.18.0/allay-spigot-6.18.0.jar \
+     --jar https://github.com/allay-ai/minecraft/releases/download/v6.33.0/allay-spigot-6.33.0.jar \
      --jar https://github.com/MairwunNx/minecraft-worldapi/releases/download/v4.5.0/worldapi-paper-4.5.0.jar \
      --command "forceload add 0 0" --command "mobosses spawn zombie 30 epic 0 -60 4 world" \
      --command "mobosses reload" --command "mobosses killall" \
